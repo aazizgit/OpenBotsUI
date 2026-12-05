@@ -1,4 +1,4 @@
-@import url("navigation.css");
+@import url("navigation.css?v=8");
 * { box-sizing: border-box; }
 :root {
   --ink: #191b1d; --muted: #4a5053; --page: #dce4e2;
@@ -239,3 +239,51 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .message-content p {margin:0 0 4px;line-height:1.32;}
 @media (max-width:360px) {.message-card {--message-icon:52px;--message-inset:24px;gap:10px;padding-right:12px;} .message-content h3{font-size:15px;} .message-content p{font-size:13px;}}
 @media (prefers-reduced-motion:reduce) {.loyalty-texture {display:none;} .pulse-indicator::before,.pulse-indicator span {animation:none;} .pulse-indicator span{opacity:0;}}
+
+/* v8 — shared aspect ratio, shared internal navigation, and live card surface */
+:root {--banner-ratio:2.47;--status-inset:max(env(safe-area-inset-top,0px),var(--tg-safe-area-inset-top,0px));--content-top:max(var(--status-inset),var(--tg-content-safe-area-inset-top,0px));}
+.content {padding-top:calc(var(--content-top) + 12px);}
+.status-glass {position:fixed;z-index:31;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;height:var(--status-inset);background:rgba(255,255,255,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none;}
+.screen-header {min-height:44px;justify-content:flex-start;gap:12px;}
+.screen-header h1 {flex:1;min-width:0;overflow-wrap:anywhere;}
+.screen-header .icon-btn {flex:0 0 44px;}
+/* Both panels start on the same top line. Keep sizes and side gutters. */
+.loyalty-panels .qr-panel,.loyalty-panels .bonus-panel {align-self:stretch;}
+.loyalty-panels .qr-panel {align-items:flex-start;}
+.loyalty-panels .bonus-panel {justify-content:flex-start;}
+.loyalty-panels .qr-panel strong {display:block;min-height:20px;line-height:20px;}
+.loyalty-panels .bonus-heading {min-height:20px;line-height:20px;}
+/* A reusable branded optical layer, never baked into the loyalty card artwork. */
+.loyalty-surface,.loyalty-tilt.is-tilting .loyalty-surface {transition:none;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));will-change:transform;}
+.loyalty-texture,.loyalty-tilt.is-tilting .loyalty-texture {background: url('../assets/brand/card-pattern.svg') repeat;background-size:84px 84px;background-position:var(--pattern-x,0px) var(--pattern-y,0px);opacity:var(--texture-opacity,.14);mix-blend-mode:soft-light;transform:none;transition:none;mask-image:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),#000 0%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.18) 85%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),#000 0%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.18) 85%,transparent 100%);}
+.loyalty-glare,.loyalty-tilt.is-tilting .loyalty-glare {opacity:var(--shine-opacity,.18);transition:none;background:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),rgba(255,255,255,.37),rgba(255,255,255,.15) 31%,rgba(255,255,255,.025) 60%,transparent 78%);}
+/* The same banner component appears in the slider, list and detail. */
+.promo-banner {position:relative;display:block;width:100%;aspect-ratio:var(--banner-ratio);overflow:hidden;isolation:isolate;border-radius:15px;background:#f6f5f2;min-width:0;text-align:left;color:var(--ink);}
+button.promo-banner {border:0;padding:0;}
+.promo-banner .promo-art {width:63%;height:100%;object-fit:cover;object-position:center;inset:0 0 0 auto;z-index:0;mask-image:linear-gradient(to right,transparent,#000 47%);-webkit-mask-image:linear-gradient(to right,transparent,#000 47%);}
+.promo-banner .banner-copy {position:absolute;inset:0 auto 0 0;width:57%;padding:10px 11px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;z-index:1;}
+.banner-copy .promo-tag {font-size:9px;line-height:1.15;letter-spacing:.35px;}
+.banner-copy strong {font-size:clamp(15px,4.4vw,23px);line-height:1.11;font-weight:600;letter-spacing:-.3px;}
+.banner-copy .banner-cta {font-size:12px;line-height:1.2;font-weight:500;}
+.promo-slide {min-width:0;}
+.offer-list,.more-list {display:flex;flex-direction:column;gap:var(--gap);}
+.offer-card {display:flex;flex-direction:column;gap:10px;cursor:pointer;}
+.offer-card h2,.detail-card h2 {font-size:20px;line-height:1.25;}
+.offer-excerpt {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.4;margin:0;color:var(--ink);min-height:2.8em;}
+.offer-footer {display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.offer-footer time,.detail-date {font-size:13px;color:var(--muted);}
+.offer-footer .icon-btn {width:36px;height:36px;flex-shrink:0;}
+.offer-footer .icon-btn svg,.more-chevron svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;}
+.detail-card {display:flex;flex-direction:column;gap:16px;}
+.detail-body {font-size:16px;line-height:1.5;color:var(--ink);white-space:pre-line;margin:0;overflow-wrap:anywhere;}
+.detail-date {display:block;}
+.message-banner {display:grid;place-items:center;background:linear-gradient(125deg,#d91226,#b81026);}
+.message-banner::before {content:"";position:absolute;inset:0;background:url('../assets/brand/card-pattern.svg') repeat;opacity:.24;}
+.message-banner img {width:auto;height:64%;aspect-ratio:1;position:relative;display:block;border-radius:15%;}
+.message-card {cursor:pointer;}
+.more-row {width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:0;text-align:left;color:var(--ink);font-size:16px;font-weight:500;}
+.more-chevron {display:grid;place-items:center;color:var(--muted);}
+@media (max-width:360px) {.promo-banner .banner-copy {padding:8px;gap:3px;} .banner-copy .promo-tag{font-size:8px;} .banner-copy .banner-cta{font-size:11px;} .screen-header h1{font-size:20px;}}
+@media(prefers-reduced-motion:reduce){.loyalty-surface{transform:none!important;will-change:auto!important;} .loyalty-texture,.loyalty-glare{display:none!important;}}
+/* Explicit centering avoids percentage-height intrinsic grid sizing on SVG logos. */
+.message-banner img {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:64%;width:auto;max-width:80%;object-fit:contain;}

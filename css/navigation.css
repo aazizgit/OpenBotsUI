@@ -10,7 +10,7 @@
     grid-template-columns: repeat(4, 1fr);
     height: calc(var(--nav-height) + env(safe-area-inset-bottom));
     padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-radius: 22px;
