@@ -41,80 +41,111 @@
     const qrDialog = document.getElementById('qrDialog');
     qrOpen.addEventListener('click', () => qrDialog.showModal());
     qrDialog.addEventListener('click', e => { if (e.target === qrDialog) qrDialog.close(); });
-    // Native touch scrolling with sentinel slides: continuous in both directions.
+    // Controlled one-slide gestures; no native fling or competing scroll-snap.
+    const viewport = document.getElementById('promoViewport');
     const track = document.getElementById('promoTrack');
     const realSlides = [...track.children];
     const count = realSlides.length;
     function clone(slide) {
         const copy = slide.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('button, a, [tabindex]').forEach(el => el.tabIndex = -1);
+        copy.inert = true;
         return copy;
     }
     track.prepend(clone(realSlides[count - 1]));
     track.append(clone(realSlides[0]));
-    const slides = [...track.children];
-    const dotsContainer = document.getElementById('promoDots');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let position = 1, auto, scrollTimer, dragging = false;
-    const x = i => slides[i].offsetLeft - track.offsetLeft;
+    const duration = 520;
+    let position = 1, auto, animationTimer, animating = false, gesture = null;
+    let suppressClickUntil = 0;
+    const stride = () => realSlides[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
     const logical = i => (i - 1 + count) % count;
     const dots = realSlides.map((_, i) => {
         const button = document.createElement('button');
         button.type = 'button'; button.className = 'promo-dot';
         button.setAttribute('aria-label', `Предложение ${i + 1}`);
         button.addEventListener('click', () => {
-            settle();
-            // Animate one step, not backwards through all slides, at the wrap point.
+            if (animating || gesture) return;
             const target = position === count && i === 0 ? count + 1 : position === 1 && i === count - 1 ? 0 : i + 1;
-            go(target); restart();
+            go(target);
         });
         return button;
     });
-    dotsContainer.replaceChildren(...dots);
+    document.getElementById('promoDots').replaceChildren(...dots);
     function mark() {
+        const activeIndex = logical(position);
         dots.forEach((dot,i) => {
-            const active = i === logical(position);
-            dot.classList.toggle('active',active);
-            dot.setAttribute('aria-current',active ? 'true':'false');
+            dot.classList.toggle('active', i === activeIndex);
+            dot.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
         });
+        realSlides.forEach((slide,i) => { slide.inert = i !== activeIndex; });
     }
-    function go(i, smooth = true) {
-        position = Math.max(0, Math.min(count + 1, i));
-        track.scrollTo({left:x(position), behavior:smooth && !reduced.matches ? 'smooth':'instant'});
-        mark();
-        if (!smooth || reduced.matches) settle();
-    }
-    function settle() {
-        if (dragging) return;
-        clearTimeout(scrollTimer);
-        const offset = track.scrollLeft;
-        position = slides.reduce((best,_,i) => Math.abs(x(i)-offset) < Math.abs(x(best)-offset) ? i : best, 0);
-        // Only jump from a fully reached duplicate, so the change is invisible.
-        if ((position === 0 || position === count+1) && Math.abs(x(position)-offset) <= 2) {
-            position = position === 0 ? count : 1;
-            track.scrollTo({left:x(position),behavior:'instant'});
-        }
-        mark();
+    function paint(dx = 0, animate = false) {
+        track.style.transition = animate && !reduced.matches ? `transform ${duration}ms cubic-bezier(.22,.61,.36,1)` : 'none';
+        track.style.transform = `translate3d(${-position * stride() + dx}px,0,0)`;
     }
     function restart() {
         clearTimeout(auto);
-        if (!document.hidden && !reduced.matches && !dragging) {
-            auto = setTimeout(() => { settle(); go(position + 1); restart(); }, 10000);
-        }
+        if (!document.hidden && !reduced.matches && !gesture && !animating) auto = setTimeout(() => go(position + 1), 10000);
     }
-    track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(settle, 160);
-    }, {passive:true});
-    track.addEventListener('scrollend', settle);
-    track.addEventListener('pointerdown', () => { dragging = true; clearTimeout(auto); });
-    function release() { if (!dragging) return; dragging = false; clearTimeout(scrollTimer); scrollTimer = setTimeout(settle, 160); restart(); }
-    window.addEventListener('pointerup', release);
-    window.addEventListener('pointercancel', release);
-    track.addEventListener('wheel', restart, {passive:true});
+    function finish() {
+        clearTimeout(animationTimer);
+        if (position === 0) position = count;
+        else if (position === count + 1) position = 1;
+        animating = false;
+        paint(); mark(); restart();
+    }
+    function go(target) {
+        clearTimeout(auto); clearTimeout(animationTimer);
+        position = Math.max(0, Math.min(count + 1, target));
+        mark();
+        if (reduced.matches) { finish(); return; }
+        animating = true;
+        paint(0, true);
+        animationTimer = setTimeout(finish, duration + 30);
+    }
+    track.addEventListener('transitionend', e => {
+        if (e.target === track && e.propertyName === 'transform' && animating) finish();
+    });
+    viewport.addEventListener('pointerdown', e => {
+        if (!e.isPrimary || e.button !== 0 || animating || gesture) return;
+        clearTimeout(auto);
+        gesture = { id:e.pointerId, x:e.clientX, y:e.clientY, dx:0, axis:null };
+    });
+    window.addEventListener('pointermove', e => {
+        if (!gesture || e.pointerId !== gesture.id) return;
+        const dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
+        if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) >= 8) {
+            gesture.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+            if (gesture.axis === 'x') viewport.setPointerCapture(e.pointerId);
+            else { gesture = null; restart(); return; }
+        }
+        if (gesture.axis !== 'x') return;
+        gesture.dx = Math.max(-stride(), Math.min(stride(), dx));
+        paint(gesture.dx);
+        if (e.cancelable) e.preventDefault();
+    }, {passive:false});
+    function release(e, cancelled = false) {
+        if (!gesture || e.pointerId !== gesture.id) return;
+        const g = gesture; gesture = null;
+        if (viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+        if (g.axis !== 'x') { restart(); return; }
+        suppressClickUntil = performance.now() + 450;
+        const threshold = Math.max(36, Math.min(64, stride() * .16));
+        const step = !cancelled && Math.abs(g.dx) >= threshold ? (g.dx < 0 ? 1 : -1) : 0;
+        go(position + step);
+    }
+    window.addEventListener('pointerup', e => release(e));
+    window.addEventListener('pointercancel', e => release(e, true));
+    viewport.addEventListener('lostpointercapture', e => { if (e.target === viewport) release(e, true); });
+    viewport.addEventListener('click', e => {
+        if (performance.now() < suppressClickUntil || animating) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    viewport.addEventListener('dragstart', e => e.preventDefault());
     document.addEventListener('visibilitychange', restart);
-    window.addEventListener('resize', () => { go(logical(position)+1, false); restart(); });
-    reduced.addEventListener('change', restart);
-    go(1,false); restart();
+    const resize = () => { gesture = null; finish(); };
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(viewport);
+    else window.addEventListener('resize', resize);
+    reduced.addEventListener('change', finish);
+    finish();
 })();

@@ -2,13 +2,14 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#dce4e2"><title>Магнит Плюс — Mini App</title><link rel="stylesheet" href="css/styles.css"></head><body><div class="app">
 <main class="content">
 <header class="topbar"><button class="icon-btn glass" type="button" aria-label="Профиль" data-message="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></button><button class="icon-btn glass" type="button" aria-label="Уведомления: 3 новых" data-message="У вас 3 новых сообщения"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-3-2-3-9M14 21a2 2 0 0 1-4 0"/></svg><span class="message-count">3</span></button></header>
-<section class="loyalty-hero" aria-label="Карта лояльности и бонусы"><img class="loyalty-card" src="assets/brand/loyalty-card.svg" alt="Магнит Плюс. Карта лояльности 4826 3910 2756"><div class="loyalty-panels"><button class="qr-panel glass" type="button" id="qrOpen" aria-label="Увеличить демонстрационный QR-код"><img src="assets/images/qr-demo.png" alt="Демо QR-код"><span><strong>QR-код</strong><small>Показать<br>на кассе</small></span></button><button class="bonus-panel glass" type="button" data-message="Баланс бонусов — демонстрационный" aria-label="Бонусы: 298"><div class="bonus-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3M3 10v4c0 1.7 2.7 3 6 3"/><ellipse cx="15" cy="13" rx="6" ry="3"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>Бонусы</div><strong>298</strong><small>1 бонус = 1 ₽</small></button></div></section>
+<section class="loyalty-hero" aria-label="Карта лояльности и бонусы"><img class="loyalty-card" src="assets/brand/loyalty-card.svg" alt="Магнит Плюс. Карта лояльности 4826 3910 2756"><div class="loyalty-panels"><button class="qr-panel glass" type="button" id="qrOpen" aria-label="Увеличить демонстрационный QR-код"><img src="assets/images/qr-demo.png" alt="Демо QR-код"><span><strong>QR-код</strong><small>Для кассы</small></span></button><button class="bonus-panel glass" type="button" data-message="Баланс бонусов — демонстрационный" aria-label="Бонусы: 298"><div class="bonus-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3M3 10v4c0 1.7 2.7 3 6 3"/><ellipse cx="15" cy="13" rx="6" ry="3"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>Бонусы</div><strong>298</strong><small>1 бонус = 1 ₽</small></button></div></section>
 <section class="section glass offers">
 <div class="section-heading">
 <h2>Специальные предложения</h2>
 <button class="link-btn" data-message="Все предложения" type="button">Все <span>›</span></button>
 </div>
 <div class="promo-slider">
+<div class="promo-viewport" id="promoViewport">
 <div class="promo-track" id="promoTrack">
 <div class="promo-slide">
 <div class="promo-card">
@@ -66,6 +67,7 @@
 </div>
 </div>
 </div>
+</div>
 <div class="promo-dots" id="promoDots">
 <i class="active"></i><i></i><i></i><i></i><i></i>
 </div>
@@ -80,7 +82,7 @@
 <button class="feature gift-feature" data-message="Мои подарки" type="button">
 <div class="feature-copy">
 <strong>Мои подарки</strong>
-<small>Варианты подарков<br/>за ваши бонусы</small>
+<small class="gift-count" aria-label="0 из 5">0/5</small>
 </div>
 <img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift.png"/>
 <span class="round-arrow">
