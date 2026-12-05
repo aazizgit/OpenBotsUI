@@ -193,3 +193,49 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .video-play svg path {fill:currentColor;stroke:none;}
 
 @media (min-width:540px) {.message-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;} .bonus-qr-box img{width:240px;} }
+
+
+/* v7 — same card on both screens; optical layers never modify brand artwork. */
+:root {--brand-accent:#ed1c0b;}
+.loyalty-surface {isolation:isolate;}
+.loyalty-texture {
+  z-index:1; opacity:0; transform:none; mix-blend-mode:normal;
+  background-image:
+    repeating-linear-gradient(120deg,rgba(255,255,255,.21) 0px,rgba(255,255,255,.21) .7px,transparent 1.4px,transparent 4px),
+    repeating-linear-gradient(30deg,rgba(30,0,0,.12) 0px,rgba(30,0,0,.12) .6px,transparent 1.4px,transparent 4px);
+  -webkit-mask-image:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),#000 0%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.3) 76%,transparent 100%);
+  mask-image:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),#000 0%,rgba(0,0,0,.8) 44%,rgba(0,0,0,.3) 76%,transparent 100%);
+  transition:opacity 500ms ease;
+}
+.loyalty-glare {z-index:2;mix-blend-mode:normal;
+  background:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),rgba(255,255,255,.34) 0%,rgba(255,255,255,.19) 24%,rgba(255,255,255,.07) 47%,transparent 77%);
+  transition:opacity 500ms ease;
+}
+.loyalty-tilt.is-tilting .loyalty-texture {opacity:.82;transform:none;transition:opacity 150ms ease;}
+.loyalty-tilt.is-tilting .loyalty-glare {opacity:.9;transition:opacity 150ms ease;}
+.bonus-tilt {width:100%;max-width:none;}
+.bonus-balance strong {color:var(--brand-accent);}
+.qr-panel img,.bonus-qr-box img,.qr-dialog img {image-rendering:auto;}
+.bonus-qr-box img,.qr-dialog img {border-radius:16px;background:#fff;}
+/* Pulse reserves room for the whole animation; no layout movement. */
+.pulse-indicator {width:116px;height:116px;margin-top:4px;}
+.pulse-indicator::before {width:44px;height:44px;background:var(--brand-accent);box-shadow:0 6px 16px rgba(237,28,11,.16);animation:qrCoreV7 2.8s ease-in-out infinite;}
+.pulse-indicator::after {width:8px;height:8px;background:rgba(255,255,255,.88);}
+.pulse-indicator span {inset:36px;border:1.5px solid var(--brand-accent);animation:qrRingV7 2.8s ease-out infinite;}
+.pulse-indicator span:nth-child(2) {animation-delay:.93s;}
+.pulse-indicator span:nth-child(3) {animation-delay:1.86s;}
+@keyframes qrRingV7 {0% {transform:scale(.8);opacity:.65;} 65% {opacity:.28;} 95%,100% {transform:scale(2.5);opacity:0;}}
+@keyframes qrCoreV7 {0%,100% {transform:scale(.92);} 50% {transform:scale(1.14);}}
+/* Same square logo as home. Equal top/bottom/left offsets by construction. */
+.message-card {--message-icon:60px;--message-inset:22px;
+  height:calc(var(--message-icon) + 2 * var(--message-inset));
+  grid-template-columns:var(--message-icon) minmax(0,1fr);align-items:center;
+  padding:8px 14px 8px var(--message-inset);gap:12px;
+}
+.message-card .message-thumb,.message-card .message-icon {width:var(--message-icon);height:var(--message-icon);border-radius:13px;}
+.message-content {min-width:0;overflow:hidden;}
+.message-content h3 {margin:0 0 3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+.message-content:has(p) h3 {-webkit-line-clamp:1;}
+.message-content p {margin:0 0 4px;line-height:1.32;}
+@media (max-width:360px) {.message-card {--message-icon:52px;--message-inset:24px;gap:10px;padding-right:12px;} .message-content h3{font-size:15px;} .message-content p{font-size:13px;}}
+@media (prefers-reduced-motion:reduce) {.loyalty-texture {display:none;} .pulse-indicator::before,.pulse-indicator span {animation:none;} .pulse-indicator span{opacity:0;}}
