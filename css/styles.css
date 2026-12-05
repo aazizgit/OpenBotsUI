@@ -3,7 +3,7 @@
 :root {
   --ink: #191b1d; --muted: #4a5053; --page: #dce4e2;
   --glass: rgba(255,255,255,.66); --gap: 12px; --gutter: 16px;
-  --radius: 22px; --nav-height: 72px;
+  --radius: 22px; --nav-height: 56px;
   --background-image: url('../assets/brand/background.svg');
 }
 html { background:var(--page); scroll-behavior:smooth; }
@@ -23,7 +23,7 @@ button:focus-visible { outline:2px solid #222; outline-offset:3px; }
 .loyalty-panels { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap); }
 .qr-panel,.bonus-panel { border:0;color:var(--ink);text-align:left;min-width:0;min-height:110px;padding:12px; }
 .qr-panel { display:flex; align-items:center; gap:8px; }
-.qr-panel img { width:clamp(58px,19vw,84px);height:auto;aspect-ratio:1;border-radius:8px;flex-shrink:0;image-rendering:pixelated; }
+.qr-panel img { width:min(86px, calc(100% - 58px));height:auto;aspect-ratio:1;border-radius:6px;flex-shrink:0;image-rendering:pixelated; }
 .qr-panel span { min-width:0; }
 .qr-panel strong,.bonus-heading { font-size:14px;line-height:1.2;font-weight:600; }
 .qr-panel small,.bonus-panel small { display:block;font-size:12px;line-height:1.35;color:var(--muted);margin-top:5px; }
@@ -33,8 +33,8 @@ button:focus-visible { outline:2px solid #222; outline-offset:3px; }
 .bonus-panel > strong {font-size:31px;line-height:1.1;letter-spacing:-.7px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums;}
 .section { padding:14px; min-width:0; }
 .section-heading { display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px; }
-h2 {font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:0; }
-.link-btn {border:0;background:transparent;color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap; padding:3px 0;flex-shrink:0;}
+h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:0; }
+.link-btn {border:0;background:transparent;color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap; padding:3px 0;flex-shrink:0;}
 .link-btn span {font-size:19px;vertical-align:-1px;margin-left:2px;line-height:1;}
 .promo-slider {position:relative;min-width:0;}
 .promo-track {position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;}
@@ -47,10 +47,11 @@ h2 {font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .promo-copy h3 {font-size:19px;line-height:1.13;font-weight:600;letter-spacing:-.3px;margin:8px 0 6px;}
 .promo-copy p {font-size:11px;line-height:1.4;margin:0 0 10px;color:#41464a;}
 .light-btn,.play-btn {border:0;border-radius:20px;background:rgba(255,255,255,.9);color:var(--ink);padding:8px 12px;font-size:12px;font-weight:600;box-shadow:0 1px 3px #0000000c;}
-.promo-dots {display:flex;justify-content:center;gap:2px;padding:4px 0 0;}
-.promo-dot {position:relative;border:0;background:transparent;width:24px;height:22px;padding:0;}
-.promo-dot::after {content:"";display:block;width:6px;height:6px;margin:auto;background:#a0a5a7;border-radius:10px;}
-.promo-dot.active::after {background:#292c2d;width:15px;}
+/* Original indicator geometry, in the current neutral palette. Buttons have larger hit areas. */
+.promo-dots {display:flex;justify-content:center;gap:6px;padding:12px 0 4px;}
+.promo-dot {position:relative;display:block;border:0;background:#d0d0d0;width:6px;height:6px;border-radius:50%;padding:0;transition:width .3s,background .3s;}
+.promo-dot.active {background:#292c2d;width:18px;border-radius:3px;}
+.promo-dot::before {content:"";position:absolute;inset:-9px -3px;}
 .news-card {display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;align-items:start;}
 .news-logo {display:block;width:60px;height:60px;border-radius:13px;}
 .news-copy h3 {font-size:15px;line-height:1.25;font-weight:600;margin:0 0 5px;}
@@ -74,18 +75,19 @@ h2 {font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .game-copy .play-btn {margin-top:auto;}
 .coupon-list {grid-auto-columns:calc(50% - 5px);}
 .coupon-card {position:relative;min-width:0;background:#f7f5f3;border-radius:15px;overflow:hidden;scroll-snap-align:start;}
-.coupon-image,.homegoods-art {height:118px;display:flex;justify-content:center;align-items:center;background:#f0f0ee;padding:10px;}
-.coupon-image img {height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply;}
-.homegoods-art img {width:100%;height:100%;object-fit:contain;}
-.heart {position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:#222;font-size:21px;padding:0;line-height:1;}
-.heart.is-favorite {color:#222;}
+.coupon-image,.homegoods-art {aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;background:#fdfdfd;padding:0;overflow:hidden;}
+.coupon-image img {display:block;width:100%;height:100%;object-fit:contain;}
+.homegoods-art img {display:block;width:100%;height:100%;object-fit:cover;}
+.heart {position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.82);color:var(--ink);padding:0;}
+.heart svg {width:21px;height:21px;}
+.heart.is-favorite svg {fill:currentColor;}
 .coupon-copy {padding:10px;}
 .coupon-copy h3 {font-size:12px;line-height:1.35;font-weight:600;margin:0 0 7px;min-height:34px;}
 .coupon-copy p {font-size:11px;line-height:1.3;color:#4a4e50;margin:0 0 8px;}
 .mplus {font-weight:600;}
 .price-row {display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.price-row strong {font-size:14px;font-weight:600;}
-.price-row del {font-size:11px;color:#575b5e;}
+.price-row strong {font-size:20px;font-weight:600;}
+.price-row del {font-size:13px;color:#575b5e;}
 .video-list {grid-auto-columns:calc(48% - 5px);}
 .video-card {border:0;padding:0;text-align:left;position:relative;scroll-snap-align:start;min-width:0;border-radius:15px;overflow:hidden;background:#f7f5f3;color:var(--ink);}
 .video-card img {width:100%;height:88px;object-fit:cover;display:block;}
@@ -98,10 +100,16 @@ h2 {font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .qr-dialog img {display:block;width:100%;height:auto;margin:12px auto;image-rendering:pixelated;}
 .qr-dialog p {font-size:13px;line-height:1.4;color:var(--muted);}
 .dialog-close {position:absolute;top:5px;right:8px;border:0;background:transparent;font-size:26px;}
-@media(max-width:360px) { .qr-panel,.bonus-panel {padding:9px;} .qr-panel {gap:5px;} .qr-panel img {width:58px;} .qr-panel strong,.bonus-heading {font-size:12px;} .qr-panel small,.bonus-panel small {font-size:10px;} .section {padding:12px;} h2 {font-size:16px;} .promo-copy h3 {font-size:17px;} .news-card {grid-template-columns:52px minmax(0,1fr);gap:10px;} .news-logo {width:52px;height:52px;} .feature-copy small {font-size:10px;} }
+@media(max-width:360px) { .qr-panel,.bonus-panel {padding:9px;} .qr-panel {gap:5px;} .qr-panel img {width:min(78px, calc(100% - 45px));} .qr-panel strong,.bonus-heading {font-size:12px;} .qr-panel small,.bonus-panel small {font-size:10px;} .section {padding:12px;} h2 {font-size:18px;} .promo-copy h3 {font-size:17px;} .news-card {grid-template-columns:52px minmax(0,1fr);gap:10px;} .news-logo {width:52px;height:52px;} .feature-copy small {font-size:10px;} }
 @media(min-width:540px) { .section {padding:18px;} .promo-card {min-height:225px;} .promo-copy h3 {font-size:24px;} .promo-copy p {font-size:13px;} .feature {min-height:200px;} .coupon-list {grid-auto-columns:calc(33.333% - 7px);} .video-list {grid-auto-columns:calc(33.333% - 7px);} }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto;} *,*::before,*::after {transition:none!important;}}
 /* Keep the copy readable independently of the chosen image. */
 .promo-art { width:52%; mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.14) 20%,#000 55%); }
 .promo-copy { width:58%; }
-.feature-art {height:59%;mask-image:linear-gradient(155deg,transparent 0%,transparent 12%,#000 48%);}
+/* Fade each exposed edge independently; retain the image at bottom/right. */
+.feature-art {height:66%;width:82%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 40%),linear-gradient(to right,transparent 0%,#000 36%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 40%),linear-gradient(to right,transparent 0%,#000 36%);
+  mask-composite:intersect;
+}
