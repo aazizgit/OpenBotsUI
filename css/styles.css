@@ -42,9 +42,9 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .promo-track img {-webkit-user-drag:none;}
 .promo-track::-webkit-scrollbar,.horizontal-list::-webkit-scrollbar {display:none;}
 .promo-slide {flex:0 0 100%;min-width:0;}
-.promo-card {min-height:184px;position:relative;isolation:isolate;overflow:hidden;border-radius:15px;background:#f6f5f2;display:flex;align-items:center;padding:13px;}
-.promo-art {position:absolute;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;mask-image:linear-gradient(to right,transparent,#000 22%);z-index:-1;}
-.promo-copy {width:60%;position:relative;}
+.promo-card {min-height:184px;position:relative;isolation:isolate;overflow:hidden;border-radius:15px;background:#f6f5f2;display:flex;align-items:stretch;padding:0;}
+.promo-art {position:absolute;inset:0 0 0 auto;width:55%;height:100%;object-fit:cover;object-position:center;display:block;z-index:0;mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.18) 20%,#000 54%);-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.18) 20%,#000 54%);}
+.promo-copy {width:58%;position:relative;z-index:1;padding:13px;}
 .promo-tag,.game-tag {font-size:10px;letter-spacing:.55px;font-weight:600;color:#3d4244;}
 .promo-copy h3 {font-size:19px;line-height:1.13;font-weight:600;letter-spacing:-.3px;margin:8px 0 6px;}
 .promo-copy p {font-size:13px;line-height:1.4;margin:0 0 10px;color:#41464a;}
@@ -105,17 +105,7 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 @media(max-width:360px) { .qr-panel,.bonus-panel {padding:9px;} .qr-panel {gap:5px;} .qr-panel img {width:min(78px, calc(100% - 45px));} .qr-panel strong,.bonus-heading {font-size:12px;} .qr-panel small,.bonus-panel small {font-size:12px;} .section {padding:12px;} h2 {font-size:18px;} .promo-copy h3 {font-size:17px;} .news-card {grid-template-columns:52px minmax(0,1fr);gap:10px;} .news-logo {width:52px;height:52px;} .feature-copy small {font-size:12px;} }
 @media(min-width:540px) { .section {padding:18px;} .promo-card {min-height:225px;} .promo-copy h3 {font-size:24px;} .promo-copy p {font-size:14px;} .feature {min-height:200px;} .coupon-list {grid-auto-columns:calc(33.333% - 7px);} .video-list {grid-auto-columns:calc(33.333% - 7px);} }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto;} *,*::before,*::after {transition:none!important;}}
-/* Keep the copy readable independently of the chosen image. */
-.promo-art { width:52%; mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.14) 20%,#000 55%); }
-.promo-copy { width:58%; }
-/* Fade each exposed edge independently; retain the image at bottom/right. */
-.feature-art {height:66%;width:82%;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 40%),linear-gradient(to right,transparent 0%,#000 36%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom,transparent 0%,#000 40%),linear-gradient(to right,transparent 0%,#000 36%);
-  mask-composite:intersect;
-}
 
-/* v3 */
+/* v4 */
 .feature-copy .gift-count {font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
-.promo-art {display:block;top:0;bottom:0;height:100%;object-fit:cover;object-position:center;}
+.promo-copy p, .news-copy p, .feature-copy small, .coupon-copy p {font-size:14px;line-height:1.42;}
