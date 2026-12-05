@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#dce4e2"><title>Магнит Плюс — Mini App</title><link rel="stylesheet" href="css/styles.css"></head><body><div class="app">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#dce4e2"><title>Магнит Плюс — Mini App</title><link rel="stylesheet" href="css/styles.css?v=5"></head><body><div class="app">
 <main class="content">
 <header class="topbar"><button class="icon-btn glass" type="button" aria-label="Профиль" data-message="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></button><button class="icon-btn glass" type="button" aria-label="Уведомления: 3 новых" data-message="У вас 3 новых сообщения"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-3-2-3-9M14 21a2 2 0 0 1-4 0"/></svg><span class="message-count">3</span></button></header>
-<section class="loyalty-hero" aria-label="Карта лояльности и бонусы"><img class="loyalty-card" src="assets/brand/loyalty-card.svg" alt="Магнит Плюс. Карта лояльности 4826 3910 2756"><div class="loyalty-panels"><button class="qr-panel glass" type="button" id="qrOpen" aria-label="Увеличить демонстрационный QR-код"><img src="assets/images/qr-demo.png" alt="Демо QR-код"><span><strong>QR-код</strong><small>Для кассы</small></span></button><button class="bonus-panel glass" type="button" data-message="Баланс бонусов — демонстрационный" aria-label="Бонусы: 298"><div class="bonus-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3M3 10v4c0 1.7 2.7 3 6 3"/><ellipse cx="15" cy="13" rx="6" ry="3"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>Бонусы</div><strong>298</strong><small>1 бонус = 1 ₽</small></button></div></section>
+<section class="loyalty-hero" aria-label="Карта лояльности и бонусы"><div class="loyalty-tilt" id="loyaltyTilt"><div class="loyalty-surface"><img class="loyalty-card" src="assets/brand/loyalty-card.svg" alt="Магнит Плюс. Карта лояльности 4826 3910 2756"><span class="loyalty-glare" aria-hidden="true"></span></div></div><div class="loyalty-panels"><button class="qr-panel glass" type="button" id="qrOpen" aria-label="Увеличить демонстрационный QR-код"><img src="assets/images/qr-demo.png" alt="Демо QR-код"><span><strong>QR-код</strong><small>Для кассы</small></span></button><button class="bonus-panel glass" type="button" data-message="Баланс бонусов — демонстрационный" aria-label="Бонусы: 298"><div class="bonus-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3M3 10v4c0 1.7 2.7 3 6 3"/><ellipse cx="15" cy="13" rx="6" ry="3"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>Бонусы</div><strong>298</strong><small>1 бонус = 1 ₽</small></button></div></section>
 <section class="section glass offers">
 <div class="section-heading">
 <h2>Специальные предложения</h2>
@@ -84,7 +84,7 @@
 <strong>Мои подарки</strong>
 <small class="gift-count" aria-label="0 из 5">0/5</small>
 </div>
-<img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift.png"/>
+<span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift.png"/></span>
 <span class="round-arrow">
 <svg viewbox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
 </span>
@@ -94,7 +94,7 @@
 <strong>История<br/>начислений</strong>
 <small>Узнайте, как и за что<br/>вы получаете бонусы</small>
 </div>
-<img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history.png"/>
+<span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history.png"/></span>
 <span class="round-arrow">
 <svg viewbox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
 </span>
@@ -103,13 +103,13 @@
 </section>
 <section class="section glass">
 <div class="section-heading">
-<h2>Витрины</h2>
-<button class="link-btn" data-message="Все витрины" type="button">Все <span>›</span></button>
+<h2>Витрина</h2>
+<button class="link-btn" data-message="Вся витрина" type="button">Все <span>›</span></button>
 </div>
 <div class="horizontal-list coupon-list">
 <div class="coupon-card">
 <div class="coupon-image">
-<img alt="" class="" decoding="async" loading="lazy" src="assets/images/muesli.png"/>
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/muesli.png" data-hires="https://catalog-cdn.detmir.st/media/imKjM8iPR6sRQWEWxw3HSQZUoANS6mzQA0NlbE9wxvI%3D.webp?preset=site_product_gallery_r1500"/>
 </div>
 <button aria-label="В избранное" aria-pressed="false" class="heart icon-btn glass" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
 <div class="coupon-copy">
@@ -120,7 +120,7 @@
 </div>
 <div class="coupon-card">
 <div class="coupon-image">
-<img alt="" class="" decoding="async" loading="lazy" src="assets/images/pasta.png"/>
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/pasta.png" data-hires="https://media.komus.ru/medias/sys_master/product-images/product-images/h3a/h15/13976765693982/2380757-1.jpg"/>
 </div>
 <button aria-label="В избранное" aria-pressed="false" class="heart icon-btn glass" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
 <div class="coupon-copy">
@@ -149,17 +149,17 @@
 <div class="horizontal-list video-list">
 <button class="video-card" data-message="Быстрый завтрак" type="button">
 <img alt="" class="" decoding="async" loading="lazy" src="assets/images/breakfast.png"/>
-<span class="video-play">▶</span>
+<span class="video-play icon-btn glass" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5.5 19 12 9 18.5Z"/></svg></span>
 <span class="video-label">Быстрый завтрак</span>
 </button>
 <button class="video-card" data-message="Идеи для обеда" type="button">
 <img alt="" class="" decoding="async" loading="lazy" src="assets/images/lunch.png"/>
-<span class="video-play">▶</span>
+<span class="video-play icon-btn glass" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5.5 19 12 9 18.5Z"/></svg></span>
 <span class="video-label">Идеи для обеда</span>
 </button>
 <button class="video-card" data-message="Сладкий момент" type="button">
 <img alt="" class="" decoding="async" loading="lazy" src="assets/images/snack.png"/>
-<span class="video-play">▶</span>
+<span class="video-play icon-btn glass" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5.5 19 12 9 18.5Z"/></svg></span>
 <span class="video-label">Сладкий момент</span>
 </button>
 </div>
@@ -206,4 +206,4 @@
                 Ещё
             </button>
         </nav>
-<div class="toast" id="toast" role="status" aria-live="polite"></div></div><dialog id="qrDialog" class="qr-dialog"><form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button></form><h2>Ваш QR-код</h2><img src="assets/images/qr-demo.png" alt="Демонстрационный QR-код"><p>Демонстрационный код — не для оплаты на кассе.</p></dialog><script src="js/app.js"></script></body></html>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div><dialog id="qrDialog" class="qr-dialog"><form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button></form><h2>Ваш QR-код</h2><img src="assets/images/qr-demo.png" alt="Демонстрационный QR-код"><p>Демонстрационный код — не для оплаты на кассе.</p></dialog><script src="js/app.js"></script><script src="js/card-effects.js?v=5"></script></body></html>

@@ -65,7 +65,12 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .feature-copy {position:relative;display:flex;flex-direction:column;gap:5px;z-index:1;}
 .feature-copy strong {font-size:15px;line-height:1.16;font-weight:600;}
 .feature-copy small {font-size:13px;line-height:1.35;color:#474b4d;}
-.feature-art {position:absolute;right:0;bottom:0;width:78%;height:66%;object-fit:cover;object-position:center;mask-image:linear-gradient(150deg,transparent 9%,#000 46%);z-index:-1;}
+.feature-art-wrap {position:absolute;right:0;bottom:0;width:78%;height:66%;z-index:-1;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 46%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 46%);}
+.feature-art {display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 40%);}
 .round-arrow {width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:#fffffff0;}
 .round-arrow svg {width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;}
 .horizontal-list {display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 5px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-inline:contain;}
@@ -76,24 +81,29 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 .game-copy h3 {font-size:14px;line-height:1.2;font-weight:600;margin:0 0 10px;}
 .game-copy .play-btn {margin-top:auto;}
 .coupon-list {grid-auto-columns:calc(50% - 5px);}
-.coupon-card {position:relative;min-width:0;background:#f7f5f3;border-radius:15px;overflow:hidden;scroll-snap-align:start;}
+.coupon-card {display:flex;flex-direction:column;position:relative;min-width:0;background:#f7f5f3;border-radius:15px;overflow:hidden;scroll-snap-align:start;}
 .coupon-image,.homegoods-art {aspect-ratio:1 / 1;display:flex;justify-content:center;align-items:center;background:#fdfdfd;padding:0;overflow:hidden;}
 .coupon-image img {display:block;width:100%;height:100%;object-fit:contain;}
 .homegoods-art img {display:block;width:100%;height:100%;object-fit:cover;}
 .heart {position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.82);color:var(--ink);padding:0;}
 .heart svg {width:21px;height:21px;}
 .heart.is-favorite svg {fill:currentColor;}
-.coupon-copy {padding:10px;}
+.coupon-copy {padding:10px;flex:1;display:flex;flex-direction:column;}
 .coupon-copy h3 {font-size:13px;line-height:1.35;font-weight:600;margin:0 0 7px;min-height:36px;}
 .coupon-copy p {font-size:13px;line-height:1.3;color:#4a4e50;margin:0 0 8px;}
 .mplus {font-weight:600;}
-.price-row {display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.price-row {margin-top:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .price-row strong {font-size:20px;font-weight:600;}
 .price-row del {font-size:14px;color:#575b5e;}
 .video-list {grid-auto-columns:calc(48% - 5px);}
-.video-card {border:0;padding:0;text-align:left;position:relative;scroll-snap-align:start;min-width:0;border-radius:15px;overflow:hidden;background:#f7f5f3;color:var(--ink);}
-.video-card img {width:100%;height:88px;object-fit:cover;display:block;}
-.video-play {position:absolute;top:9px;left:9px;width:28px;height:28px;display:grid;place-items:center;background:#ffffffe8;border-radius:50%;font-size:11px;}
+.video-card {display:flex;flex-direction:column;border:0;padding:0;text-align:left;position:relative;scroll-snap-align:start;min-width:0;border-radius:15px;overflow:hidden;background:#f7f5f3;color:var(--ink);}
+.video-card img {width:100%;height:auto;aspect-ratio:9 / 16;object-fit:cover;object-position:center;display:block;}
+/* Frame the subjects of the existing landscape thumbnails; avoid baked-in play/time overlays. */
+.video-card:nth-child(1) img {object-position:77% center;}
+.video-card:nth-child(2) img {object-position:72% center;}
+.video-card:nth-child(3) img {object-position:67% center;}
+.video-card .video-play {position:absolute;top:9px;left:9px;width:36px;height:36px;background:rgba(255,255,255,.82);pointer-events:none;}
+.video-play svg {width:21px;height:21px;}
 .video-label {display:block;padding:9px;font-size:13px;font-weight:600;}
 .toast {position:fixed;z-index:50;left:50%;bottom:calc(var(--nav-height) + env(safe-area-inset-bottom) + 40px);transform:translate(-50%,10px);opacity:0;pointer-events:none;max-width:calc(100vw - 30px);background:#252525;color:#fff;padding:12px 16px;border-radius:14px;font-size:12px;text-align:center;transition:opacity .18s,transform .18s;}
 .toast.show {opacity:1;transform:translate(-50%,0);}
@@ -109,3 +119,16 @@ h2 {font-size:20px;line-height:1.25;font-weight:600;letter-spacing:-.3px;margin:
 /* v4 */
 .feature-copy .gift-count {font-size:24px;line-height:1.2;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
 .promo-copy p, .news-copy p, .feature-copy small, .coupon-copy p {font-size:14px;line-height:1.42;}
+
+/* v5 — loyalty card: one interchangeable image, non-destructive optical effects. */
+.loyalty-tilt {width:100%;perspective:850px;touch-action:pan-y pinch-zoom;position:relative;}
+.loyalty-surface {position:relative;width:100%;border-radius:18px;overflow:hidden;
+  transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transform-origin:center;transition:transform 620ms cubic-bezier(.2,.7,.2,1);}
+.loyalty-surface .loyalty-card {user-select:none;-webkit-user-drag:none;pointer-events:none;}
+.loyalty-glare {position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse at var(--glare-x,50%) var(--glare-y,50%),rgba(255,255,255,.48) 0%,rgba(255,255,255,.14) 32%,transparent 68%);
+  opacity:0;mix-blend-mode:screen;transition:opacity 500ms ease;}
+.loyalty-tilt.is-tilting .loyalty-surface {transition:transform 110ms ease-out;will-change:transform;}
+.loyalty-tilt.is-tilting .loyalty-glare {opacity:.85;transition:opacity 180ms ease;}
+@media (prefers-reduced-motion:reduce) {.loyalty-surface {transform:none!important;} .loyalty-glare {display:none;}}
