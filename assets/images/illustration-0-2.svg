@@ -1,0 +1,7 @@
+<svg class="promo-art" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<defs><lineargradient id="p3" x1="0%" x2="100%" y1="0%" y2="100%"><stop offset="0%" stop-color="#2e7d32"></stop><stop offset="100%" stop-color="#66bb6a"></stop></lineargradient></defs>
+<rect fill="url(#p3)" height="200" width="200"></rect>
+<path d="M100 70 Q 70 90 70 115 Q 70 140 100 140 Q 130 140 130 115 Q 130 90 100 70 Z" fill="white" opacity="0.85"></path>
+<path d="M100 90 L 100 120" stroke="#2e7d32" stroke-linecap="round" stroke-width="3"></path>
+<path d="M100 100 Q 110 95 115 105" fill="none" stroke="#2e7d32" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
