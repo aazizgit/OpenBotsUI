@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><meta name="theme-color" content="#dce4e2"><title>Магнит Плюс — Mini App</title><link rel="stylesheet" href="css/styles.css"></head><body><div class="app">
+<main class="content">
+<header class="topbar"><button class="icon-btn glass" type="button" aria-label="Профиль" data-message="Профиль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></button><button class="icon-btn glass" type="button" aria-label="Уведомления: 3 новых" data-message="У вас 3 новых сообщения"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9A6 6 0 0 0 6 9c0 7-3 9-3 9h18s-3-2-3-9M14 21a2 2 0 0 1-4 0"/></svg><span class="message-count">3</span></button></header>
+<section class="loyalty-hero" aria-label="Карта лояльности и бонусы"><img class="loyalty-card" src="assets/brand/loyalty-card.svg" alt="Магнит Плюс. Карта лояльности 4826 3910 2756"><div class="loyalty-panels"><button class="qr-panel glass" type="button" id="qrOpen" aria-label="Увеличить демонстрационный QR-код"><img src="assets/images/qr-demo.png" alt="Демо QR-код"><span><strong>QR-код</strong><small>Показать<br>на кассе</small></span></button><button class="bonus-panel glass" type="button" data-message="Баланс бонусов — демонстрационный" aria-label="Бонусы: 298"><div class="bonus-heading"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v4c0 1.7 2.7 3 6 3M3 10v4c0 1.7 2.7 3 6 3"/><ellipse cx="15" cy="13" rx="6" ry="3"/><path d="M9 13v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>Бонусы</div><strong>298</strong><small>1 бонус = 1 ₽</small></button></div></section>
+<section class="section glass offers">
+<div class="section-heading">
+<h2>Специальные предложения</h2>
+<button class="link-btn" data-message="Все предложения" type="button">Все <span>›</span></button>
+</div>
+<div class="promo-slider">
+<div class="promo-track" id="promoTrack">
+<div class="promo-slide">
+<div class="promo-card">
+<img alt="" class="promo-art" decoding="async" loading="lazy" src="assets/images/promo-headphones.png"/>
+<div class="promo-copy">
+<span class="promo-tag">СПЕЦИАЛЬНАЯ АКЦИЯ</span>
+<h3>Техника<br/>для вдохновения</h3>
+<p>Собирайте бонусы и получайте скидки на полезные гаджеты</p>
+<button class="light-btn" data-message="Подробнее" type="button">Подробнее <span>→</span></button>
+</div>
+</div>
+</div>
+<div class="promo-slide">
+<div class="promo-card">
+<img alt="" class="promo-art" decoding="async" loading="lazy" src="assets/images/illustration-0-1.svg"/>
+<div class="promo-copy">
+<span class="promo-tag">НОВИНКА</span>
+<h3>Косметика<br/>М.Косметик</h3>
+<p>Эксклюзивные бренды со скидкой до 40%</p>
+<button class="light-btn" data-message="Смотреть" type="button">Смотреть <span>→</span></button>
+</div>
+</div>
+</div>
+<div class="promo-slide">
+<div class="promo-card">
+<img alt="" class="promo-art" decoding="async" loading="lazy" src="assets/images/illustration-0-2.svg"/>
+<div class="promo-copy">
+<span class="promo-tag">СВЕЖЕЕ</span>
+<h3>Фермерские<br/>продукты</h3>
+<p>Натуральные продукты каждый день</p>
+<button class="light-btn" data-message="Выбрать" type="button">Выбрать <span>→</span></button>
+</div>
+</div>
+</div>
+<div class="promo-slide">
+<div class="promo-card">
+<img alt="" class="promo-art" decoding="async" loading="lazy" src="assets/images/illustration-0-3.svg"/>
+<div class="promo-copy">
+<span class="promo-tag">ВЫГОДНО</span>
+<h3>Скидки до 50%<br/>за Магнитики</h3>
+<p>Обменивайте бонусы на товары</p>
+<button class="light-btn" data-message="К коллекции" type="button">К коллекции <span>→</span></button>
+</div>
+</div>
+</div>
+<div class="promo-slide">
+<div class="promo-card">
+<img alt="" class="promo-art" decoding="async" loading="lazy" src="assets/images/illustration-0-4.svg"/>
+<div class="promo-copy">
+<span class="promo-tag">ОНЛАЙН</span>
+<h3>Доставка<br/>за 30 минут</h3>
+<p>Заказывайте продукты через приложение</p>
+<button class="light-btn" data-message="Заказать" type="button">Заказать <span>→</span></button>
+</div>
+</div>
+</div>
+</div>
+<div class="promo-dots" id="promoDots">
+<i class="active"></i><i></i><i></i><i></i><i></i>
+</div>
+</div>
+</section>
+<section class="section glass news" aria-labelledby="news-title"><div class="section-heading"><h2 id="news-title">Последнее</h2><button class="link-btn" type="button" data-message="Все новости">Все <span>›</span></button></div><article class="news-card"><img class="news-logo" src="assets/brand/logo.svg" alt=""><div class="news-copy"><h3>Новые возможности Магнит Плюс</h3><p>Узнайте, что нового появилось в приложении и как использовать бонусы ещё выгоднее.</p><div class="news-meta"><time>Сегодня</time><button type="button" class="link-btn" data-message="Новые возможности Магнит Плюс">Подробнее <span>›</span></button></div></div></article></section>
+<section class="section glass features">
+<div class="section-heading">
+<h2>Мои возможности</h2>
+</div>
+<div class="feature-grid">
+<button class="feature gift-feature" data-message="Мои подарки" type="button">
+<div class="feature-copy">
+<strong>Мои подарки</strong>
+<small>Варианты подарков<br/>за ваши бонусы</small>
+</div>
+<img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift.png"/>
+<span class="round-arrow">
+<svg viewbox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</span>
+</button>
+<button class="feature history-feature" data-message="История начислений" type="button">
+<div class="feature-copy">
+<strong>История<br/>начислений</strong>
+<small>Узнайте, как и за что<br/>вы получаете бонусы</small>
+</div>
+<img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history.png"/>
+<span class="round-arrow">
+<svg viewbox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</span>
+</button>
+</div>
+</section>
+<section class="section glass">
+<div class="section-heading">
+<h2>Игры с призами</h2>
+<button class="link-btn" data-message="Все игры" type="button">Все <span>›</span></button>
+</div>
+<div class="horizontal-list">
+<div class="game-card party-game">
+<img alt="" class="game-art" decoding="async" loading="lazy" src="assets/images/game-party.png"/>
+<span class="game-tag">НОВАЯ ИГРА</span>
+<div class="game-copy">
+<h3>Тусовка со вкусом<br/>и вау-призами</h3>
+<button class="play-btn" data-message="Играть" type="button">Играть</button>
+</div>
+</div>
+<div class="game-card wheel-game">
+<img alt="" class="game-art" decoding="async" loading="lazy" src="assets/images/game-wheel.png"/>
+<div class="game-copy">
+<h3>Крутите колесо<br/>и забирайте бонусы</h3>
+<button class="play-btn" data-message="Играть" type="button">Играть</button>
+</div>
+</div>
+</div>
+</section>
+<section class="section glass">
+<div class="section-heading">
+<h2>Купоны</h2>
+<button class="link-btn" data-message="Все купоны" type="button">Все <span>›</span></button>
+</div>
+<div class="horizontal-list coupon-list">
+<div class="coupon-card">
+<div class="coupon-image">
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/muesli.png"/>
+</div>
+<button aria-label="В избранное" class="heart" type="button">♡</button>
+<div class="coupon-copy">
+<h3>Мюсли Ого запечённые с яблоком</h3>
+<p>за <span class="mplus">2 M</span> Магнитика</p>
+<div class="price-row"><strong>37 ₽</strong><del>123 ₽</del></div>
+</div>
+</div>
+<div class="coupon-card">
+<div class="coupon-image">
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/pasta.png"/>
+</div>
+<button aria-label="В избранное" class="heart" type="button">♡</button>
+<div class="coupon-copy">
+<h3>Макароны Pasteroni феттуччине, 350 г</h3>
+<p>за <span class="mplus">2 M</span> Магнитика</p>
+<div class="price-row"><strong>27 ₽</strong><del>90 ₽</del></div>
+</div>
+</div>
+<div class="coupon-card homegoods-card">
+<div class="homegoods-art">
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/homegoods.png"/>
+</div>
+<div class="coupon-copy">
+<h3>Скидки до 50% за Магнитики</h3>
+<p>Специальные предложения</p>
+<div class="price-row"><strong>От 20 <span class="mplus">M</span></strong></div>
+</div>
+</div>
+</div>
+</section>
+<section class="section glass">
+<div class="section-heading">
+<h2>Короткие видео</h2>
+<button class="link-btn" data-message="Все видео" type="button">Все <span>›</span></button>
+</div>
+<div class="horizontal-list video-list">
+<button class="video-card" data-message="Быстрый завтрак" type="button">
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/breakfast.png"/>
+<span class="video-play">▶</span>
+<span class="video-label">Быстрый завтрак</span>
+</button>
+<button class="video-card" data-message="Идеи для обеда" type="button">
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/lunch.png"/>
+<span class="video-play">▶</span>
+<span class="video-label">Идеи для обеда</span>
+</button>
+<button class="video-card" data-message="Сладкий момент" type="button">
+<img alt="" class="" decoding="async" loading="lazy" src="assets/images/snack.png"/>
+<span class="video-play">▶</span>
+<span class="video-label">Сладкий момент</span>
+</button>
+</div>
+</section>
+</main>
+<nav class="bottom-nav">
+            <button class="nav-item active" data-tab="Главная">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Главная
+            </button>
+            <button class="nav-item" data-tab="Каталог">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                Каталог
+            </button>
+            <button class="nav-item" data-tab="Бонусы">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Бонусы
+            </button>
+            <button class="nav-item" data-tab="Ещё">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+                Ещё
+            </button>
+        </nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div></div><dialog id="qrDialog" class="qr-dialog"><form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button></form><h2>Ваш QR-код</h2><img src="assets/images/qr-demo.png" alt="Демонстрационный QR-код"><p>Демонстрационный код — не для оплаты на кассе.</p></dialog><script src="js/app.js"></script></body></html>
