@@ -299,3 +299,16 @@ button.promo-banner {border:0;padding:0;}
 .message-content p {line-height:1.38;}
 .offer-excerpt {line-height:1.45;min-height:2.9em;}
 @media(max-width:360px) {.promo-full-art .banner-copy .promo-tag{font-size:7px;}.promo-full-art .banner-copy strong{font-size:15px;}}
+
+
+/* v10: add a fourth theme and update only date and feature artwork details. */
+:root[data-background="festive"] {--background-image:url('../assets/brand/background-festive.webp');--page:#bd3939;}
+.news-meta time.date-with-clock,.message-content time.date-with-clock,.offer-footer time.date-with-clock,.detail-date.date-with-clock {display:inline-flex;align-items:center;gap:5px;line-height:1.35;max-width:100%;}
+.date-clock {width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.bonus-heading .bonus-symbol {stroke-width:2;}
+/* Isolated, monochrome artwork: keep the original tile geometry and soften only the edges. */
+.features .feature-art-wrap {width:86%;height:72%;mask-image:none;-webkit-mask-image:none;}
+.features .feature-art {object-fit:contain;object-position:right bottom;filter:none;mask-image:none;-webkit-mask-image:none;mix-blend-mode:multiply;}
+.features .history-feature .feature-art-wrap {width:79%;height:58%;}
+/* Keep the long history caption legible on all four backgrounds. */
+.features .feature-copy {z-index:1;}

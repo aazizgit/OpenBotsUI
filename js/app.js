@@ -11,6 +11,8 @@
 
   const {offers, messages, info} = window.MagnitContent;
   const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const clock = '<svg class="date-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const dateMarkup = (date, extraClass='') => `<time class="date-with-clock${extraClass?' '+extraClass:''}">${clock}<span>${esc(date)}</span></time>`;
   const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
   const envelope = '<span class="message-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/><path d="m4 7 8 6 8-6"/></svg></span>';
   const logo = '<img class="message-thumb news-logo" src="assets/brand/logo.svg" alt="">';
@@ -21,8 +23,8 @@
   };
   const trackNode = document.getElementById('promoTrack');
   trackNode.innerHTML = offers.map(o=>`<div class="promo-slide">${banner(o,true)}</div>`).join('');
-  document.getElementById('offerList').innerHTML = offers.map(o=>`<article class="section glass offer-card" data-open-screen="offer-detail" data-id="${esc(o.id)}" tabindex="0" role="link" aria-label="${esc(o.title)}"><h2>${esc(o.title)}</h2>${banner(o)}<p class="offer-excerpt">${esc(o.body.replace(/\n/g,' '))}</p><div class="offer-footer"><time>${esc(o.date)}</time><button type="button" class="icon-btn glass" aria-label="Открыть акцию" data-open-screen="offer-detail" data-id="${esc(o.id)}">${chevron}</button></div></article>`).join('');
-  document.getElementById('messageList').innerHTML=messages.map(m=>`<article class="message-card glass" data-open-screen="message-detail" data-id="${esc(m.id)}" role="link" tabindex="0">${m.logo?logo:envelope}<div class="message-content"><h3>${esc(m.title)}</h3>${m.body?`<p>${esc(m.summary||m.body)}</p>`:''}<time>${esc(m.date)}</time></div></article>`).join('');
+  document.getElementById('offerList').innerHTML = offers.map(o=>`<article class="section glass offer-card" data-open-screen="offer-detail" data-id="${esc(o.id)}" tabindex="0" role="link" aria-label="${esc(o.title)}"><h2>${esc(o.title)}</h2>${banner(o)}<p class="offer-excerpt">${esc(o.body.replace(/\n/g,' '))}</p><div class="offer-footer">${dateMarkup(o.date)}<button type="button" class="icon-btn glass" aria-label="Открыть акцию" data-open-screen="offer-detail" data-id="${esc(o.id)}">${chevron}</button></div></article>`).join('');
+  document.getElementById('messageList').innerHTML=messages.map(m=>`<article class="message-card glass" data-open-screen="message-detail" data-id="${esc(m.id)}" role="link" tabindex="0">${m.logo?logo:envelope}<div class="message-content"><h3>${esc(m.title)}</h3>${m.body?`<p>${esc(m.summary||m.body)}</p>`:''}${dateMarkup(m.date)}</div></article>`).join('');
   const screens = [...document.querySelectorAll('[data-screen]')];
   const navButtons = [...document.querySelectorAll('.nav-item[data-screen-target]')];
   const positions = new Map();
@@ -40,11 +42,11 @@
       const {screen,id,root} = route;
       if(screen==='offer-detail') {
           const o=offers.find(item=>item.id===id); if(!o)return;
-          document.getElementById('offerDetail').innerHTML=`${banner(o)}<h2>${esc(o.title)}</h2><p class="detail-body">${esc(o.body)}</p><time class="detail-date">${esc(o.date)}</time>`;
+          document.getElementById('offerDetail').innerHTML=`${banner(o)}<h2>${esc(o.title)}</h2><p class="detail-body">${esc(o.body)}</p>${dateMarkup(o.date,'detail-date')}`;
       }
       if(screen==='message-detail') {
           const m=messages.find(item=>item.id===id); if(!m)return;
-          document.getElementById('messageDetail').innerHTML=`<div class="promo-banner message-banner"><img src="assets/brand/logo.svg" alt="Магнит Плюс"></div><h2>${esc(m.title)}</h2><p class="detail-body">${esc(m.body||'В демонстрационной версии полный текст недоступен.')}</p><time class="detail-date">${esc(m.date)}</time>`;
+          document.getElementById('messageDetail').innerHTML=`<div class="promo-banner message-banner"><img src="assets/brand/logo.svg" alt="Магнит Плюс"></div><h2>${esc(m.title)}</h2><p class="detail-body">${esc(m.body||'В демонстрационной версии полный текст недоступен.')}</p>${dateMarkup(m.date,'detail-date')}`;
       }
       if(screen==='info') {
           const name=info[id]; if(!name)return;

@@ -1,6 +1,6 @@
 (() => {
-  const themes = ['original', 'berry', 'sage'];
-  const key = 'magnit.v9.background';
+  const themes = ['original', 'berry', 'sage', 'festive'];
+  const key = 'magnit.v10.background';
   let index = 0;
   try {
     const saved = sessionStorage.getItem(key);
