@@ -81,7 +81,7 @@
     veil.style.maskImage=mask;veil.style.webkitMaskImage=mask;
     // Ambient effects are intentionally low intensity. Warm saturated regions favor
     // tiny star shapes; neutral or cold images use soft dots. No semantic recognition.
-    const fxHeight=rect.height||Math.min(h*.42,350);
+    const fxHeight=rect.height||Math.min(h*.46,390);
     const samples=[];
     for(let y=0;y<fxHeight/h*ch;y+=3)for(let x=0;x<cw;x+=3)samples.push(pixel(x,y));
     const avg=samples.reduce((a,p)=>a.map((v,i)=>v+p[i]),[0,0,0]).map(v=>v/Math.max(1,samples.length));
@@ -90,17 +90,17 @@
     let seed=1271;
     const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
     const fragment=document.createDocumentFragment();
-    const count=warm?22:14;
+    const count=warm?36:24;
     for(let i=0;i<count;i++){
-      const x=4+rnd()*92,y=8+rnd()*87;
+      const x=4+rnd()*92,y=4+rnd()*82;
       const rgb=pixel(x*cw/100,y/100*fxHeight/h*ch);
       const lum=luminance(rgb);
       const star=warm&&i%3===0;
       const dark=lum<.36;
-      const color=dark?(warm?'#fff1c8':'#f3faff'):(warm?'#b98b65':'#91a7af');
-      const strength=dark?(star?.64:.42):(star?.28:.19);
+      const color=dark?(warm?(i%2===0?'#fff4c8':'#ffd782'):(i%3===0?'#ffffff':'#eef8ff')):(warm?(i%2===0?'#ffd782':'#ffb96b'):(i%2===0?'#c9ecff':'#9cc0d1')); 
+      const strength=dark?(star?.92:.68):(star?.46:.32);
       const p=document.createElement('span');p.className='ambient-particle'+(star?' star':'');
-      const vars={'--x':x+'%','--y':y+'%','--size':(star?7+rnd()*7:3+rnd()*8)+'px','--duration':(4.5+rnd()*7)+'s','--delay':(-rnd()*12)+'s','--particle-color':color,'--particle-glow':color+'44','--strength':strength};
+      const vars={'--x':x+'%','--y':y+'%','--size':(star?8+rnd()*9:5+rnd()*10)+'px','--duration':(2.8+rnd()*3.2)+'s','--delay':(-rnd()*8)+'s','--particle-color':color,'--particle-glow':color+'88','--strength':strength,'--drift-x':((rnd()*12-6).toFixed(2))+'px'};
       Object.entries(vars).forEach(([k,v])=>p.style.setProperty(k,String(v)));fragment.append(p);
     }
     const nextParticleKey=loadedURL+'|'+w+'|'+h;
