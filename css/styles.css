@@ -322,7 +322,7 @@ button.promo-banner {border:0;padding:0;}
 @keyframes ambientGlow {0%{opacity:calc(var(--strength)*.12);transform:translate3d(0,6px,0) scale(.7);} 24%{opacity:calc(var(--strength)*.72);} 50%{opacity:var(--strength);transform:translate3d(var(--drift-x,0px),-8px,0) scale(1.18);} 76%{opacity:calc(var(--strength)*.68);} 100%{opacity:0;transform:translate3d(calc(var(--drift-x,0px)*-1),-16px,0) scale(.92);}}
 html[data-background-motion="off"] .background-fx {display:none;}
 html[data-motion-paused="true"] .background-fx .ambient-particle,html[data-motion-paused="true"] .pulse-indicator::before,html[data-motion-paused="true"] .pulse-indicator span {animation-play-state:paused;}
-.app > .content,.app > .bottom-nav,.app > .toast {position:relative;z-index:1;}
+.app > .content {position:relative;z-index:1;}
 
 .date-clock {transform:translateX(-1.3px);}
 .features .feature-art-wrap {width:83%;height:68%;right:2px;bottom:1px;}
