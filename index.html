@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#dce4e2">
   <title>Магнит Плюс — Mini App</title>
-  <script src="js/backgrounds.js?v=10"></script>
-  <link rel="stylesheet" href="css/styles.css?v=10">
+  <script src="js/backgrounds.js?v=11"></script>
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
 <body>
 <div class="app">
+  <div class="background-fx" aria-hidden="true"></div>
+  <div class="background-readability" aria-hidden="true"></div>
   <div class="status-glass" aria-hidden="true"></div>
   <main class="content screens">
     <section class="screen is-active" id="screen-home" data-screen="home">
@@ -77,12 +79,12 @@
         <div class="feature-grid">
           <button class="feature gift-feature" data-message="Мои подарки" type="button">
             <div class="feature-copy"><strong>Мои подарки</strong><small class="gift-count" aria-label="0 из 5">0/5</small></div>
-            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift-neutral.webp"></span>
+            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift-soft.svg"></span>
             <span class="round-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
           </button>
           <button class="feature history-feature" data-message="История начислений" type="button">
             <div class="feature-copy"><strong>История<br>начислений</strong><small>Узнайте, как и за что<br>вы получаете бонусы</small></div>
-            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history-neutral.webp"></span>
+            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history-scroll.svg"></span>
             <span class="round-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
           </button>
         </div>
@@ -139,7 +141,7 @@
         <div class="bonus-balance">Баланс: <strong>298 Б</strong></div>
         <div class="bonus-qr-box glass">
           <img src="assets/images/qr-rounded.png" alt="QR-код бонусной карты">
-          <div class="bonus-code">441396</div>
+          <div class="bonus-card-number"><div class="bonus-number-label">Номер карты:</div><div class="bonus-code">441396</div></div>
           <div class="pulse-indicator" aria-hidden="true"><span></span><span></span><span></span></div>
           <p>Покажите QR код кассиру</p>
         </div>
@@ -210,9 +212,10 @@
   <img src="assets/images/qr-rounded.png" alt="Демонстрационный QR-код">
   <p>Демонстрационный код — не для оплаты на кассе.</p>
 </dialog>
-<script src="js/content.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
-<script src="js/card-effects.js?v=10"></script>
-<script src="js/telegram-shell.js?v=10"></script>
+<script src="js/content.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
+<script src="js/card-effects.js?v=11"></script>
+<script src="js/telegram-shell.js?v=11"></script>
+<script src="js/background-effects.js?v=11"></script>
 </body>
 </html>

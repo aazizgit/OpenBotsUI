@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180">
+ <defs>
+  <linearGradient id="front" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ecd3c0"/><stop offset="1" stop-color="#be8e80"/></linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7867c"/><stop offset="1" stop-color="#976e70"/></linearGradient>
+  <linearGradient id="lid" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f9e5d6"/><stop offset="1" stop-color="#d5ad9b"/></linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e3d3"/><stop offset=".48" stop-color="#9baea0"/><stop offset="1" stop-color="#647f77"/></linearGradient>
+  <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dae5d4"/><stop offset=".6" stop-color="#a9beb0"/><stop offset="1" stop-color="#6c897e"/></linearGradient>
+  <filter id="shade" x="-25%" y="-35%" width="150%" height="180%"><feGaussianBlur stdDeviation="3.5"/></filter>
+ </defs>
+ <g transform="translate(5 3)">
+  <path d="M37 145 117 174 198 139 121 115Z" fill="#453a35" opacity=".13" filter="url(#shade)"/>
+  <path d="M43 69 118 92 118 167 43 143Q38 141 38 135V74Z" fill="url(#front)"/>
+  <path d="m118 92 74-31v75q0 5-6 8l-68 23Z" fill="url(#side)"/>
+  <path d="m75 81 20 6v73l-20-7Z" fill="url(#ribbon)"/>
+  <path d="m151 78 19-8v81l-19 6Z" fill="url(#ribbon)" opacity=".85"/>
+  <path d="m32 59 83-32 84 26-81 34Z" fill="url(#lid)" stroke="#ecd1bf" stroke-width=".8" stroke-linejoin="round"/>
+  <path d="m32 59 86 28v21L36 82q-4-1-4-5Z" fill="url(#front)"/>
+  <path d="m118 87 81-34v20q0 4-5 6l-76 29Z" fill="url(#side)"/>
+  <path d="m68 71 20 7v21l-20-6Zm86 1 19-8v21l-19 8Z" fill="url(#ribbon)"/>
+  <path d="m67 46 20-8 87 25-20 8Zm-1 26 86-35 20 6-84 35Z" fill="url(#bow)"/>
+  <path d="M111 53C81 52 51 24 61 12 74-3 100 19 116 47c-6-4-21-19-33-23-8-3-10 1-3 7l37 21Z" fill="url(#bow)" stroke="#849d8e" stroke-width=".8"/>
+  <path d="M115 53c15-31 45-46 57-30 12 17-24 34-51 34l-3-7c18-8 34-13 34-19 0-5-17 1-32 19Z" fill="url(#bow)" stroke="#849d8e" stroke-width=".8"/>
+  <path d="M112 51c-11 5-31 20-39 34l-5-9-13 1c11-18 34-30 54-28Zm10 0c19 6 39 15 48 30l-11-3-4 9c-9-13-24-21-37-29Z" fill="url(#ribbon)"/>
+  <rect x="107" y="46" width="19" height="13" rx="5" transform="rotate(-8 116 52)" fill="url(#bow)" stroke="#91a598" stroke-width=".8"/>
+  <path d="m40 85 34 11M100 104l15 5" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round"/>
+ </g>
+</svg>
