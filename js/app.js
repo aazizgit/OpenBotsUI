@@ -17,7 +17,7 @@
   const banner = (offer, interactive=false) => {
       const tag = interactive ? 'button' : 'div';
       const attrs = interactive ? ` type="button" data-open-screen="offer-detail" data-id="${esc(offer.id)}" aria-label="${esc(offer.title)} — подробнее"` : '';
-      return `<${tag} class="promo-banner"${attrs}><img class="promo-art" src="${esc(offer.image)}" alt="" draggable="false"><span class="banner-copy"><span class="promo-tag">${esc(offer.tag)}</span><strong>${esc(offer.title)}</strong>${interactive?'<span class="banner-cta">Подробнее ›</span>':''}</span></${tag}>`;
+      return `<${tag} class="promo-banner${offer.artwork==='demo'?' promo-full-art':''}"${attrs}><img class="promo-art" src="${esc(offer.image)}" alt="" draggable="false"><span class="banner-copy"><span class="promo-tag">${esc(offer.tag)}</span><strong>${esc(offer.title)}</strong>${interactive?'<span class="banner-cta">Подробнее ›</span>':''}</span></${tag}>`;
   };
   const trackNode = document.getElementById('promoTrack');
   trackNode.innerHTML = offers.map(o=>`<div class="promo-slide">${banner(o,true)}</div>`).join('');

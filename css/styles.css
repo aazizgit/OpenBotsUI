@@ -278,7 +278,7 @@ button.promo-banner {border:0;padding:0;}
 .detail-body {font-size:16px;line-height:1.5;color:var(--ink);white-space:pre-line;margin:0;overflow-wrap:anywhere;}
 .detail-date {display:block;}
 .message-banner {display:grid;place-items:center;background:linear-gradient(125deg,#d91226,#b81026);}
-.message-banner::before {content:"";position:absolute;inset:0;background:url('../assets/brand/card-pattern.svg') repeat;opacity:.24;}
+.message-banner::before {content:"";position:absolute;inset:0;background:url('../assets/brand/message-pattern.svg') repeat;opacity:.24;}
 .message-banner img {width:auto;height:64%;aspect-ratio:1;position:relative;display:block;border-radius:15%;}
 .message-card {cursor:pointer;}
 .more-row {width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border:0;text-align:left;color:var(--ink);font-size:16px;font-weight:500;}
@@ -287,3 +287,15 @@ button.promo-banner {border:0;padding:0;}
 @media(prefers-reduced-motion:reduce){.loyalty-surface{transform:none!important;will-change:auto!important;} .loyalty-texture,.loyalty-glare{display:none!important;}}
 /* Explicit centering avoids percentage-height intrinsic grid sizing on SVG logos. */
 .message-banner img {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:64%;width:auto;max-width:80%;object-fit:contain;}
+
+/* v9 — local visual alternatives. No changes to card effects, layout or navigation. */
+:root[data-background="berry"] {--background-image:url('../assets/brand/background-berry.svg');--page:#dcb2bb;}
+:root[data-background="sage"] {--background-image:url('../assets/brand/background-sage.svg');--page:#aabfba;}
+.promo-banner.promo-full-art .promo-art {width:100%;height:100%;inset:0;object-fit:cover;mask-image:none;-webkit-mask-image:none;}
+.promo-full-art .banner-copy {width:58%;}
+.promo-full-art .banner-copy .promo-tag {font-size:8px;line-height:1.25;}
+.promo-full-art .banner-copy strong {font-size:clamp(15px,4.2vw,24px);line-height:1.17;}
+.news-copy p,.feature-copy small,.promo-copy p,.coupon-copy p {line-height:1.46;}
+.message-content p {line-height:1.38;}
+.offer-excerpt {line-height:1.45;min-height:2.9em;}
+@media(max-width:360px) {.promo-full-art .banner-copy .promo-tag{font-size:7px;}.promo-full-art .banner-copy strong{font-size:15px;}}
