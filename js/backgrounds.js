@@ -1,5 +1,5 @@
 (() => {
-  const themes = ['original', 'berry', 'sage', 'festive'];
+  const themes = ['original', 'berry', 'sage', 'festive', 'aurora'];
   const key = 'magnit.v10.background';
   let index = 0;
   try {

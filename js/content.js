@@ -66,5 +66,14 @@ window.MagnitContent = {
     {id:'push-2', title:'Столичные Бани. Тест PUSH 3.02.2026', date:'03.02.2026 23:01:05', body:''},
     {id:'holiday', title:'Ваш праздничный БОНУС в Столичных Банях', date:'27.01.2026 20:32:08', body:'Фирменное парение и выгодные предложения уже внутри сообщения.'}
   ],
+  giftSettings: { limit: 5, rules: 'Текст о правилах установки дат', storageKey: 'magnit.gift-dates.v1' },
+  bonusHistory: [
+    {type:'both', credited:120, spent:350, date:'8 декабря, 15:40'},
+    {type:'credit', credited:150, date:'8 декабря, 14:35'},
+    {type:'debit', spent:200, date:'7 декабря, 18:20'},
+    {type:'expire', expired:50, date:'5 декабря, 00:00'},
+    {type:'credit', credited:75, date:'4 декабря, 12:45'},
+    {type:'debit', spent:40, date:'3 декабря, 16:20'}
+  ],
   info:{geography:'География',profile:'Профиль',legal:'Правовая информация',about:'О нас',contact:'Связаться с нами'}
 };

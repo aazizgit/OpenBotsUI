@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#dce4e2">
   <title>Магнит Плюс — Mini App</title>
-  <script src="js/backgrounds.js?v=12"></script>
-  <link rel="stylesheet" href="css/styles.css?v=12.1">
+  <script src="js/backgrounds.js?v=13"></script>
+  <link rel="stylesheet" href="css/styles.css?v=13">
 </head>
 <body>
 <div class="app">
@@ -77,14 +77,14 @@
       <section class="section glass features">
         <div class="section-heading"><h2>Мои возможности</h2></div>
         <div class="feature-grid">
-          <button class="feature gift-feature" data-message="Мои подарки" type="button">
-            <div class="feature-copy"><strong>Мои подарки</strong><small class="gift-count" aria-label="0 из 5">0/5</small></div>
-            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift-soft.svg"></span>
+          <button class="feature gift-feature" data-open-screen="gifts" type="button">
+            <div class="feature-copy"><strong>Мои подарки</strong><small class="gift-count" id="homeGiftCount" aria-label="0 из 5">0/5</small></div>
+            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/gift-compact.svg"></span>
             <span class="round-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
           </button>
-          <button class="feature history-feature" data-message="История начислений" type="button">
+          <button class="feature history-feature" data-open-screen="history" type="button">
             <div class="feature-copy"><strong>История<br>начислений</strong><small>Узнайте, как и за что<br>вы получаете бонусы</small></div>
-            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history-scroll.svg"></span>
+            <span class="feature-art-wrap" aria-hidden="true"><img alt="" class="feature-art" decoding="async" loading="lazy" src="assets/images/history-compact.svg"></span>
             <span class="round-arrow"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
           </button>
         </div>
@@ -153,6 +153,16 @@
       <section class="message-list" id="messageList" aria-label="Список сообщений"></section>
     </section>
 
+    <section class="screen" id="screen-history" data-screen="history" hidden>
+      <header class="section-header-row screen-header"><button class="icon-btn glass back-btn" type="button" data-back aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>История начислений</h1></header>
+      <section id="historyList" class="history-list" aria-label="История бонусных операций"></section>
+    </section>
+    <section class="screen" id="screen-gifts" data-screen="gifts" hidden>
+      <header class="section-header-row screen-header"><button class="icon-btn glass back-btn" type="button" data-back aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>Мои подарки</h1></header>
+      <section class="section glass gift-intro"><div class="gift-intro-head"><div><h2>Ваши особенные даты</h2><p id="giftRules"></p></div><img src="assets/images/gift-compact.svg" alt=""></div><div class="gift-progress-label"><span>Выбрано дат</span><strong id="giftProgress" aria-live="polite"></strong></div><div id="giftProgressBar" class="gift-progress-bar" aria-hidden="true"></div></section>
+      <form id="giftForm" class="gift-form" novalidate><div id="giftSlots" class="gift-slots"></div><button class="gift-save" type="submit">Сохранить</button><p class="gift-feedback" id="giftFeedback" role="status" aria-live="polite"></p></form>
+    </section>
+
     <section class="screen" id="screen-more" data-screen="more" hidden>
       <header class="section-header-row screen-header"><button class="icon-btn glass back-btn" type="button" data-back aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>Ещё</h1></header>
       <div class="more-list"><button class="more-row glass" type="button" data-open-screen="info" data-id="geography"><span>География</span><span class="more-chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span></button>
@@ -212,10 +222,11 @@
   <img src="assets/images/qr-rounded.png" alt="Демонстрационный QR-код">
   <p>Демонстрационный код — не для оплаты на кассе.</p>
 </dialog>
-<script src="js/content.js?v=12"></script>
-<script src="js/app.js?v=12"></script>
-<script src="js/card-effects.js?v=12"></script>
-<script src="js/telegram-shell.js?v=12"></script>
-<script src="js/background-effects.js?v=12"></script>
+<script src="js/content.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
+<script src="js/loyalty-features.js?v=13"></script>
+<script src="js/card-effects.js?v=13"></script>
+<script src="js/telegram-shell.js?v=13"></script>
+<script src="js/background-effects.js?v=13"></script>
 </body>
 </html>
