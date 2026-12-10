@@ -130,6 +130,7 @@
   const wheelStage = document.getElementById('wheelStage');
   const wheelSpinBtn = document.getElementById('wheelSpinBtn');
   const wheelCountdown = document.getElementById('wheelCountdown');
+  const wheelFinal = document.getElementById('wheelFinal');
   if (wheelCanvas && wheelSpinBtn && wheelStage && wheelGame?.prizes?.length) {
     const ctx = wheelCanvas.getContext('2d');
     const prizes = wheelGame.prizes.slice();
@@ -138,6 +139,8 @@
     const angle = (Math.PI * 2) / sectorCount;
     let rotation = 0;
     let spinning = false;
+    let used = false;
+    let deadline = 0;
     let animationId = 0;
     let countdownTimer = 0;
     let countdownLeft = 60;
@@ -157,17 +160,34 @@
     const updateCountdown = () => {
       if (!wheelCountdown) return;
       wheelCountdown.textContent = formatCountdown(countdownLeft);
-      wheelCountdown.classList.toggle('is-low', countdownLeft <= 10);
+      wheelCountdown.classList.toggle('is-low', countdownLeft > 0 && countdownLeft <= 10);
+      wheelCountdown.classList.toggle('is-stopped', countdownLeft === 0);
+    };
+    const stopCountdown = () => {
+      clearInterval(countdownTimer); countdownTimer = 0;
+      countdownLeft = 0; updateCountdown();
+    };
+    const lockWheel = () => {
+      wheelSpinBtn.disabled = true;
+      wheelStage.setAttribute('aria-disabled', 'true');
+      wheelStage.tabIndex = -1;
+    };
+    const tickCountdown = () => {
+      if (used || !deadline) return;
+      countdownLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      updateCountdown();
+      if (countdownLeft === 0) {
+        used = true; stopCountdown(); lockWheel();
+        wheelSpinBtn.hidden = true;
+        wheelFinal.textContent = 'Время вышло';
+        wheelFinal.hidden = false;
+      }
     };
     const startCountdown = () => {
-      clearInterval(countdownTimer);
-      countdownLeft = 60;
-      updateCountdown();
-      countdownTimer = window.setInterval(() => {
-        countdownLeft -= 1;
-        if (countdownLeft < 0) countdownLeft = 60;
-        updateCountdown();
-      }, 1000);
+      if (used || deadline) return;
+      deadline = Date.now() + 60000;
+      tickCountdown();
+      countdownTimer = window.setInterval(tickCountdown, 200);
     };
     const resizeCanvas = () => {
       const cssSize = wheelCanvas.getBoundingClientRect().width || 320;
@@ -258,10 +278,14 @@
       return prizes.length - 1;
     };
     const spin = () => {
-      if (spinning) return;
+      if (spinning || used || currentScreen !== 'wheel') return;
+      if (!deadline) startCountdown();
+      tickCountdown();
+      if (used) return;
+      used = true;
       spinning = true;
-      wheelSpinBtn.disabled = true;
-      wheelStage.setAttribute('aria-disabled', 'true');
+      stopCountdown(); lockWheel();
+      wheelSpinBtn.textContent = 'Колесо вращается…';
       const winner = weightedIndex();
       const extraSpins = 6 + Math.floor(Math.random() * 2);
       const start = rotation;
@@ -270,7 +294,7 @@
       let delta = desired - current;
       if (delta < 0) delta += Math.PI * 2;
       const target = rotation + Math.PI * 2 * extraSpins + delta;
-      const duration = 5600;
+      const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 5600;
       const t0 = performance.now();
       const easeOut = t => 1 - Math.pow(1 - t, 4);
       const tick = now => {
@@ -282,10 +306,16 @@
           spinning = false;
           rotation = desired;
           drawWheel();
-          wheelSpinBtn.disabled = false;
-          wheelStage.removeAttribute('aria-disabled');
-          const value = prizes[winner];
-          notify(value > 0 ? `Вы выиграли ${value} бонусов` : 'На этот раз без бонусов');
+          // Read the same angle that is actually painted under the fixed pointer.
+          const landed = Math.floor(normalize(-rotation + angle / 2) / angle) % sectorCount;
+          const value = prizes[landed];
+          const last = value % 10, lastTwo = value % 100;
+          const word = lastTwo >= 11 && lastTwo <= 14 ? 'бонусов' : last === 1 ? 'бонус' : last >= 2 && last <= 4 ? 'бонуса' : 'бонусов';
+          wheelSpinBtn.hidden = true;
+          wheelFinal.textContent = `Вы получили ${value} ${word}${value > 0 ? '!' : '.'}`;
+          wheelFinal.classList.toggle('is-winning', value > 0);
+          wheelFinal.hidden = false;
+          wheelStage.setAttribute('aria-label', `Колесо остановилось: ${value} ${word}`);
         }
       };
       animationId = requestAnimationFrame(tick);
@@ -300,14 +330,14 @@
     });
     window.addEventListener('resize', resizeCanvas);
     document.addEventListener('screenchange', e => {
-      if (e.detail?.screen === 'wheel') setTimeout(() => { resizeCanvas(); startCountdown(); }, 0);
+      if (e.detail?.screen === 'wheel') { resizeCanvas(); startCountdown(); tickCountdown(); }
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;
-      updateCountdown();
+      tickCountdown();
     });
     resizeCanvas();
-    startCountdown();
+    updateCountdown();
   }
 
   render(current);

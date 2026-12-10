@@ -373,8 +373,8 @@ html[data-motion-paused="true"] .background-fx .ambient-particle,html[data-motio
 @media(max-width:360px){.history-card {grid-template-columns:44px minmax(0,1fr);gap:9px;padding:12px;}.history-icon{width:44px;height:44px;}.history-copy h3{font-size:14px;}.history-amount{font-size:16px;}.history-copy p{font-size:12px;}}
 
 /* v14 — header tone is scoped to the top bar; card text and bottom nav are unchanged. */
-.background-readability {background:rgba(255,255,255,var(--header-scrim,.80));}
-.app[data-header-tone="dark"] .background-readability {background:linear-gradient(180deg, rgba(0,0,0,calc(var(--header-scrim,.36) + .14)) 0%, rgba(0,0,0,var(--header-scrim,.36)) 68%, rgba(0,0,0,0) 100%);}
+.background-readability {background:transparent;}
+.app[data-header-tone="dark"] .background-readability {background:rgba(0,0,0,var(--header-scrim,0));}
 .app[data-header-tone="dark"] .status-glass {background:rgba(0,0,0,.18);}
 .app[data-header-tone="dark"] .screen-header h1 {color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.32);}
 .app[data-header-tone="dark"] :is(.screen-header,.topbar) > .icon-btn {color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);}
@@ -434,3 +434,11 @@ html[data-motion-paused="true"] .background-fx .ambient-particle,html[data-motio
 @media (max-width:380px){.wheel-copy h2{font-size:22px;}.wheel-stats{grid-template-columns:1fr;}.wheel-pointer{border-left-width:13px;border-right-width:13px;border-bottom-width:24px;}.wheel-center-badge{width:64px;height:64px;}.wheel-center-badge span{font-size:30px;}}
 
 @keyframes wheelTicker{0%,100%{opacity:1;transform:translateY(0);}50%{opacity:.72;transform:translateY(-1px);}}
+
+/* v17 — one attempt per page load; permanent inline result in place of CTA. */
+.wheel-countdown.is-stopped{animation:none;color:var(--muted);}
+.wheel-spin-btn[hidden],.wheel-final[hidden]{display:none!important;}
+.wheel-final{min-height:50px;display:grid;place-items:center;text-align:center;padding:12px;border-radius:15px;background:rgba(255,255,255,.72);font-size:17px;font-weight:600;line-height:1.3;color:var(--ink);}
+.wheel-final.is-winning{color:#28754b;}
+.wheel-stage[aria-disabled="true"]{cursor:default;}
+@media(prefers-reduced-motion:reduce){.wheel-countdown{animation:none;}}

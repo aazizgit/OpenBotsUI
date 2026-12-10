@@ -35,16 +35,24 @@
   function applyHeader(mode,alpha,headerBottom){
     app.dataset.headerTone=mode;
     veil.style.setProperty('--header-scrim',alpha.toFixed(3));
-    veil.style.height=`${headerBottom+66}px`;
-    const mask=`linear-gradient(#000 0px, #000 ${headerBottom+4}px, transparent 100%)`;
+    const height=Math.max(headerBottom+100, Math.round(document.documentElement.clientHeight*.5));
+    veil.style.height=`${height}px`;
+    const start=Math.min(headerBottom+4,height*.35);
+    const span=height-start;
+    // Smoothstep-like fade, over half the viewport, with no abrupt edge.
+    const mask=`linear-gradient(to bottom,#000 0px,#000 ${start}px,rgba(0,0,0,.84) ${start+span*.25}px,rgba(0,0,0,.50) ${start+span*.5}px,rgba(0,0,0,.16) ${start+span*.75}px,transparent ${height}px)`;
     veil.style.maskImage=mask;veil.style.webkitMaskImage=mask;
   }
   function fallback(){
     const header=app.querySelector('.screen:not([hidden]) > header');
     const bottom=(header?.getBoundingClientRect().bottom||64)+window.scrollY;
-    applyHeader('light',.80,Math.max(64,bottom));
+    const page=getComputedStyle(root).getPropertyValue('--page').trim();
+    const rgb=/^#[0-9a-f]{6}$/i.test(page)?[1,3,5].map(i=>parseInt(page.slice(i,i+2),16)):[220,228,226];
+    const mode=luminance(rgb)<.32?'dark':'light';
+    const alpha=mode==='dark'?requiredScrim(rgb,mode,true):0;
+    applyHeader(mode,alpha,Math.max(64,bottom));
     fx.replaceChildren();particleKey='';
-    metrics={status:'fallback',alpha:[.8,.8,.8],headerTone:'light'};
+    metrics={status:'fallback',alpha:[alpha,alpha,alpha],headerTone:mode};
   }
   function loadImage(url){
     return new Promise((resolve,reject)=>{
@@ -86,26 +94,27 @@
       regions.push({left:r.left-appRect.left, right:r.right-appRect.left, top:r.top+window.scrollY,bottom:r.bottom+window.scrollY,button});
     });
     if(!regions.length)regions.push({left:0,right:w,top:headerTop,bottom:headerBottom,button:false});
-    const needs={light:0,dark:0};
-    let lumSum=0, satSum=0, sampleCount=0, minLum=1;
-    // Keep contrast conservative on heterogeneous photographs.
+    const tones=[], titleTones=[], darkNeeds=[];
+    // Choose tone from representative luminance, not isolated decorative highlights.
     for(const r of regions){
       const x0=clamp(Math.floor((r.left-2)*cw/w),0,cw-1),x1=clamp(Math.ceil((r.right+2)*cw/w),x0+1,cw);
       const y0=clamp(Math.floor((r.top-2)*ch/h),0,ch-1),y1=clamp(Math.ceil((r.bottom+2)*ch/h),y0+1,ch);
       for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
-        const rgb=pixel(x,y);
-        const lum=luminance(rgb);
-        const sat=(Math.max(...rgb)-Math.min(...rgb))/255;
-        lumSum+=lum; satSum+=sat; sampleCount+=1; if(lum<minLum)minLum=lum;
-        for(const mode of ['light','dark'])needs[mode]=Math.max(needs[mode],requiredScrim(rgb,mode,r.button));
+        const rgb=pixel(x,y), lum=luminance(rgb);
+        const entry={lum,sat:(Math.max(...rgb)-Math.min(...rgb))/255};
+        tones.push(entry); if(!r.button)titleTones.push(entry);
+        darkNeeds.push(requiredScrim(rgb,'dark',r.button));
       }
     }
-    const avgLum=sampleCount?lumSum/sampleCount:.85;
-    const avgSat=sampleCount?satSum/sampleCount:0;
-    const preferDarkTone=avgLum<.78 || minLum<.60 || (avgSat>.18 && avgLum<.90);
-    const headerTone=preferDarkTone?'dark':'light';
-    const needed=needs[headerTone];
-    const alpha=headerTone==='dark' ? clamp(needed+.10,.18,.78) : clamp(needed+.05,.12,.86);
+    const quantile=(values,q)=>{const sorted=values.slice().sort((a,b)=>a-b);return sorted.length?sorted[Math.floor((sorted.length-1)*q)]:0;};
+    const representative=titleTones.length?titleTones:tones;
+    const mid=quantile(representative.map(x=>x.lum),.5);
+    const satMid=quantile(representative.map(x=>x.sat),.5);
+    const headerTone=mid<.32 || (satMid>.42 && mid<.45)?'dark':'light';
+    // No veil at all on light images. On dark images, use only the amount needed
+    // for the bulk of the sampled region; a subtle text shadow handles small highlights.
+    const needed=quantile(darkNeeds,.90);
+    const alpha=headerTone==='dark'&&needed>.015?clamp(needed+.025,0,.65):0;
     applyHeader(headerTone,alpha,headerBottom);
     const alphas=[alpha,alpha,alpha];
     // Ambient effects are intentionally low intensity. Warm saturated regions favor
