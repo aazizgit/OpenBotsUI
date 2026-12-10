@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#dce4e2">
   <title>Магнит Плюс — Mini App</title>
-  <script src="js/backgrounds.js?v=13"></script>
-  <link rel="stylesheet" href="css/styles.css?v=13">
+  <script src="js/backgrounds.js?v=14"></script>
+  <link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body>
 <div class="app">
@@ -159,7 +159,8 @@
     </section>
     <section class="screen" id="screen-gifts" data-screen="gifts" hidden>
       <header class="section-header-row screen-header"><button class="icon-btn glass back-btn" type="button" data-back aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>Мои подарки</h1></header>
-      <section class="section glass gift-intro"><div class="gift-intro-head"><div><h2>Ваши особенные даты</h2><p id="giftRules"></p></div><img src="assets/images/gift-compact.svg" alt=""></div><div class="gift-progress-label"><span>Выбрано дат</span><strong id="giftProgress" aria-live="polite"></strong></div><div id="giftProgressBar" class="gift-progress-bar" aria-hidden="true"></div></section>
+      <section class="section glass gift-intro"><div class="gift-intro-head"><div><h2>Ваши особенные даты</h2></div><img src="assets/images/gift-compact.svg" alt=""></div><div class="gift-progress-label"><span>Выбрано дат</span><strong id="giftProgress" aria-live="polite"></strong></div><div id="giftProgressBar" class="gift-progress-bar" aria-hidden="true"></div></section>
+      <section class="section glass gift-rules"><h2>Правила установки дат</h2><p id="giftRules"></p></section>
       <form id="giftForm" class="gift-form" novalidate><div id="giftSlots" class="gift-slots"></div><button class="gift-save" type="submit">Сохранить</button><p class="gift-feedback" id="giftFeedback" role="status" aria-live="polite"></p></form>
     </section>
 
@@ -222,11 +223,17 @@
   <img src="assets/images/qr-rounded.png" alt="Демонстрационный QR-код">
   <p>Демонстрационный код — не для оплаты на кассе.</p>
 </dialog>
-<script src="js/content.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
-<script src="js/loyalty-features.js?v=13"></script>
-<script src="js/card-effects.js?v=13"></script>
-<script src="js/telegram-shell.js?v=13"></script>
-<script src="js/background-effects.js?v=13"></script>
+<dialog id="giftConfirm" class="gift-confirm" aria-labelledby="giftConfirmTitle" aria-describedby="giftConfirmText">
+  <h2 id="giftConfirmTitle">Сохранить даты?</h2>
+  <p id="giftConfirmText">Проверьте выбранные даты. После подтверждения изменить или удалить их нельзя.</p>
+  <ul id="giftConfirmList"></ul>
+  <div class="gift-confirm-actions"><button type="button" id="giftCancel">Отмена</button><button type="button" id="giftAccept">Подтвердить</button></div>
+</dialog>
+<script src="js/content.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
+<script src="js/loyalty-features.js?v=14"></script>
+<script src="js/card-effects.js?v=14"></script>
+<script src="js/telegram-shell.js?v=14"></script>
+<script src="js/background-effects.js?v=14"></script>
 </body>
 </html>

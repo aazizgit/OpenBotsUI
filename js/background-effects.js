@@ -13,15 +13,17 @@
     const hex = getComputedStyle(root).getPropertyValue('--ink').trim();
     return /^#[0-9a-f]{6}$/i.test(hex) ? [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)) : [25,27,29];
   };
-  // 4.5:1 for normal text, with a little headroom for anti-aliasing and movement.
-  const target = () => (luminance(ink())+.05)*5-.05;
-  const requiredWhite = (rgb, goal) => {
-    if(luminance(rgb)>=goal) return 0;
-    let lo=0, hi=1;
-    for(let i=0;i<12;i++){
-      const a=(lo+hi)/2;
-      if(luminance(rgb.map(v=>v+(255-v)*a))>=goal) hi=a; else lo=a;
-    }
+  // Aim for 5:1 against the sampled background, allowing headroom for motion.
+  const blend=(rgb,tone,a)=>rgb.map((v,i)=>v+(tone[i]-v)*a);
+  const contrast=(a,b)=>{const l=luminance(a),r=luminance(b);return (Math.max(l,r)+.05)/(Math.min(l,r)+.05);};
+  const requiredScrim=(rgb,mode,button)=>{
+    const white=[255,255,255],black=[0,0,0], foreground=mode==='light'?ink():white;
+    const base=mode==='light'?white:black;
+    const tint=button?(mode==='light'?.66:.10):0;
+    const ratio=a=>contrast(blend(blend(rgb,base,a),white,tint),foreground);
+    if(ratio(0)>=5)return 0;
+    let lo=0,hi=1;
+    for(let i=0;i<12;i++){const a=(lo+hi)/2;if(ratio(a)>=5)hi=a;else lo=a;}
     return hi;
   };
   let img=null, loadedURL='', generation=0, timer=0, metrics=null, particleKey='';
@@ -30,13 +32,19 @@
     const m=value.match(/^url\((?:"([^"]*)"|'([^']*)'|([^)]*))\)$/);
     return m ? (m[1]||m[2]||m[3]).trim() : '';
   };
-  const writeVeil = values => {
-    ['left','center','right'].forEach((key,i)=>veil.style.setProperty('--read-'+key,values[i].toFixed(3)));
-  };
+  function applyHeader(mode,alpha,headerBottom){
+    app.dataset.headerTone=mode;
+    veil.style.setProperty('--header-scrim',alpha.toFixed(3));
+    veil.style.height=`${headerBottom+66}px`;
+    const mask=`linear-gradient(#000 0px, #000 ${headerBottom+4}px, transparent 100%)`;
+    veil.style.maskImage=mask;veil.style.webkitMaskImage=mask;
+  }
   function fallback(){
-    writeVeil([.76,.76,.76]);
+    const header=app.querySelector('.screen:not([hidden]) > header');
+    const bottom=(header?.getBoundingClientRect().bottom||64)+window.scrollY;
+    applyHeader('light',.80,Math.max(64,bottom));
     fx.replaceChildren();particleKey='';
-    metrics={status:'fallback',alpha:[.76,.76,.76]};
+    metrics={status:'fallback',alpha:[.8,.8,.8],headerTone:'light'};
   }
   function loadImage(url){
     return new Promise((resolve,reject)=>{
@@ -65,20 +73,31 @@
     const pixel=(x,y)=>{const i=(clamp(Math.floor(y),0,ch-1)*cw+clamp(Math.floor(x),0,cw-1))*4;return [data[i],data[i+1],data[i+2]];};
     const content=document.querySelector('.content');
     const headerTop=parseFloat(getComputedStyle(content).paddingTop)||12;
-    const visibleHeader=app.querySelector('.screen:not([hidden]) > header');
-    const headerHeight=Math.max(44,visibleHeader?.offsetHeight||44);
-    const top=clamp(Math.floor((headerTop-2)*ch/h),0,ch-1);
-    const bottom=clamp(Math.ceil((headerTop+headerHeight+3)*ch/h),top+1,ch);
-    const goal=target(), zones=[[],[],[]];
-    for(let y=top;y<bottom;y++) for(let x=0;x<cw;x++) zones[Math.min(2,Math.floor(x/cw*3))].push(requiredWhite(pixel(x,y),goal));
-    // Use the darkest sampled point in each zone. Adjacent zone maxima at the
-    // gradient knots prevent a dark patch being hidden by a bright average.
-    const needs=zones.map(a=>Math.max(0,...a));
-    const alphas=[Math.max(needs[0],needs[1]),Math.max(...needs),Math.max(needs[1],needs[2])].map(a=>a>0?clamp(a+.025,0,.94):0);
-    writeVeil(alphas);
-    veil.style.height=`${headerTop+headerHeight+130}px`;
-    const mask=`linear-gradient(#000 0%, #000 ${headerTop+headerHeight+5}px, transparent 100%)`;
-    veil.style.maskImage=mask;veil.style.webkitMaskImage=mask;
+    const header=app.querySelector('.screen:not([hidden]) > header');
+    const headerBottom=headerTop+Math.max(44,header?.offsetHeight||44);
+    const appRect=app.getBoundingClientRect();
+    // Sample the actual title glyph area and each header button, not unrelated bright
+    // or dark pixels in the unused space. A single tone keeps the header coherent.
+    const regions=[];
+    header?.querySelectorAll('h1,.icon-btn').forEach(el=>{
+      const button=el.matches('.icon-btn');
+      let r=el.getBoundingClientRect();
+      if(!button){const range=document.createRange();range.selectNodeContents(el);const text=range.getBoundingClientRect();if(text.width&&text.height)r=text;}
+      regions.push({left:r.left-appRect.left, right:r.right-appRect.left, top:r.top+window.scrollY,bottom:r.bottom+window.scrollY,button});
+    });
+    if(!regions.length)regions.push({left:0,right:w,top:headerTop,bottom:headerBottom,button:false});
+    const needs={light:0,dark:0};
+    // Keep contrast conservative on heterogeneous photographs.
+    for(const r of regions){
+      const x0=clamp(Math.floor((r.left-2)*cw/w),0,cw-1),x1=clamp(Math.ceil((r.right+2)*cw/w),x0+1,cw);
+      const y0=clamp(Math.floor((r.top-2)*ch/h),0,ch-1),y1=clamp(Math.ceil((r.bottom+2)*ch/h),y0+1,ch);
+      for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)for(const mode of ['light','dark'])needs[mode]=Math.max(needs[mode],requiredScrim(pixel(x,y),mode,r.button));
+    }
+    const headerTone=needs.light<=needs.dark+.015?'light':'dark';
+    const needed=needs[headerTone];
+    const alpha=needed>0?clamp(needed+.025,0,1):0;
+    applyHeader(headerTone,alpha,headerBottom);
+    const alphas=[alpha,alpha,alpha];
     // Ambient effects are intentionally low intensity. Warm saturated regions favor
     // tiny star shapes; neutral or cold images use soft dots. No semantic recognition.
     const fxHeight=rect.height||Math.min(h*.46,390);
@@ -105,7 +124,7 @@
     }
     const nextParticleKey=loadedURL+'|'+w+'|'+h;
     if(particleKey!==nextParticleKey){fx.replaceChildren(fragment);particleKey=nextParticleKey;}
-    metrics={status:'analyzed',alpha:alphas,style:warm?'warm-stars':'soft-dots',particles:count,source:loadedURL};
+    metrics={status:'analyzed',alpha:alphas,headerTone,style:warm?'warm-stars':'soft-dots',particles:count,source:loadedURL};
   }
   async function refresh(){
     const token=++generation,url=getURL();
