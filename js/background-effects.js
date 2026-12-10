@@ -87,15 +87,25 @@
     });
     if(!regions.length)regions.push({left:0,right:w,top:headerTop,bottom:headerBottom,button:false});
     const needs={light:0,dark:0};
+    let lumSum=0, satSum=0, sampleCount=0, minLum=1;
     // Keep contrast conservative on heterogeneous photographs.
     for(const r of regions){
       const x0=clamp(Math.floor((r.left-2)*cw/w),0,cw-1),x1=clamp(Math.ceil((r.right+2)*cw/w),x0+1,cw);
       const y0=clamp(Math.floor((r.top-2)*ch/h),0,ch-1),y1=clamp(Math.ceil((r.bottom+2)*ch/h),y0+1,ch);
-      for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)for(const mode of ['light','dark'])needs[mode]=Math.max(needs[mode],requiredScrim(pixel(x,y),mode,r.button));
+      for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
+        const rgb=pixel(x,y);
+        const lum=luminance(rgb);
+        const sat=(Math.max(...rgb)-Math.min(...rgb))/255;
+        lumSum+=lum; satSum+=sat; sampleCount+=1; if(lum<minLum)minLum=lum;
+        for(const mode of ['light','dark'])needs[mode]=Math.max(needs[mode],requiredScrim(rgb,mode,r.button));
+      }
     }
-    const headerTone=needs.light<=needs.dark+.015?'light':'dark';
+    const avgLum=sampleCount?lumSum/sampleCount:.85;
+    const avgSat=sampleCount?satSum/sampleCount:0;
+    const preferDarkTone=avgLum<.78 || minLum<.60 || (avgSat>.18 && avgLum<.90);
+    const headerTone=preferDarkTone?'dark':'light';
     const needed=needs[headerTone];
-    const alpha=needed>0?clamp(needed+.025,0,1):0;
+    const alpha=headerTone==='dark' ? clamp(needed+.10,.18,.78) : clamp(needed+.05,.12,.86);
     applyHeader(headerTone,alpha,headerBottom);
     const alphas=[alpha,alpha,alpha];
     // Ambient effects are intentionally low intensity. Warm saturated regions favor

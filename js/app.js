@@ -127,11 +127,10 @@
   }
 
   const wheelCanvas = document.getElementById('fortuneWheelCanvas');
+  const wheelStage = document.getElementById('wheelStage');
   const wheelSpinBtn = document.getElementById('wheelSpinBtn');
-  const wheelResetBtn = document.getElementById('wheelResetBtn');
-  const wheelResult = document.getElementById('wheelResult');
-  const wheelLegend = document.getElementById('wheelLegend');
-  if (wheelCanvas && wheelSpinBtn && wheelResult && wheelGame?.prizes?.length) {
+  const wheelCountdown = document.getElementById('wheelCountdown');
+  if (wheelCanvas && wheelSpinBtn && wheelStage && wheelGame?.prizes?.length) {
     const ctx = wheelCanvas.getContext('2d');
     const prizes = wheelGame.prizes.slice();
     const weights = (wheelGame.weights || []).slice();
@@ -139,28 +138,42 @@
     const angle = (Math.PI * 2) / sectorCount;
     let rotation = 0;
     let spinning = false;
-    let activeIndex = -1;
     let animationId = 0;
+    let countdownTimer = 0;
+    let countdownLeft = 60;
     const palette = ['#f0443c','#f56b3f','#f8a23f','#f3d75d','#59b894','#2f8fa6','#335ea8','#7b54c9'];
-    document.getElementById('wheelSectorCount').textContent = String(sectorCount);
     document.getElementById('wheelMinPrize').textContent = `${Math.min(...prizes)} Б`;
     document.getElementById('wheelMaxPrize').textContent = `${Math.max(...prizes)} Б`;
-    wheelLegend.innerHTML = prizes.map((value, index) => `<span class="wheel-chip" data-wheel-chip="${index}">${value} Б</span>`).join('');
-    const chips = [...wheelLegend.querySelectorAll('[data-wheel-chip]')];
     const DPR = Math.max(1, window.devicePixelRatio || 1);
+    const normalize = value => {
+      const turn = Math.PI * 2;
+      return ((value % turn) + turn) % turn;
+    };
+    const formatCountdown = totalSeconds => {
+      const minutes = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+      const seconds = String(totalSeconds % 60).padStart(2, '0');
+      return `${minutes}:${seconds}`;
+    };
+    const updateCountdown = () => {
+      if (!wheelCountdown) return;
+      wheelCountdown.textContent = formatCountdown(countdownLeft);
+      wheelCountdown.classList.toggle('is-low', countdownLeft <= 10);
+    };
+    const startCountdown = () => {
+      clearInterval(countdownTimer);
+      countdownLeft = 60;
+      updateCountdown();
+      countdownTimer = window.setInterval(() => {
+        countdownLeft -= 1;
+        if (countdownLeft < 0) countdownLeft = 60;
+        updateCountdown();
+      }, 1000);
+    };
     const resizeCanvas = () => {
       const cssSize = wheelCanvas.getBoundingClientRect().width || 320;
       wheelCanvas.width = Math.round(cssSize * DPR);
       wheelCanvas.height = Math.round(cssSize * DPR);
       drawWheel();
-    };
-    const setResult = (text, note='', winner=false) => {
-      wheelResult.classList.toggle('is-winning', winner);
-      wheelResult.classList.toggle('is-empty', !winner);
-      const valueNode = wheelResult.querySelector('.wheel-result-value');
-      const noteNode = wheelResult.querySelector('.wheel-result-note');
-      valueNode.textContent = text;
-      noteNode.textContent = note || 'Результат демонстрационный. В боевой версии приз определяет сервер.';
     };
     const polar = (cx, cy, r, ang) => [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
     const drawWheel = () => {
@@ -244,28 +257,19 @@
       }
       return prizes.length - 1;
     };
-    const highlightChip = index => chips.forEach((chip, i) => chip.classList.toggle('is-active', i === index));
-    const resetDemo = () => {
-      if (animationId) cancelAnimationFrame(animationId);
-      rotation = rotation % (Math.PI * 2);
-      activeIndex = -1;
-      spinning = false;
-      wheelSpinBtn.disabled = false;
-      wheelResetBtn.classList.remove('is-visible');
-      highlightChip(-1);
-      setResult('Нажмите «Крутить колесо»');
-      drawWheel();
-    };
     const spin = () => {
       if (spinning) return;
       spinning = true;
       wheelSpinBtn.disabled = true;
-      wheelResetBtn.classList.remove('is-visible');
+      wheelStage.setAttribute('aria-disabled', 'true');
       const winner = weightedIndex();
-      activeIndex = winner;
       const extraSpins = 6 + Math.floor(Math.random() * 2);
-      const target = rotation + Math.PI * 2 * extraSpins - winner * angle;
       const start = rotation;
+      const current = normalize(rotation);
+      const desired = normalize(-winner * angle);
+      let delta = desired - current;
+      if (delta < 0) delta += Math.PI * 2;
+      const target = rotation + Math.PI * 2 * extraSpins + delta;
       const duration = 5600;
       const t0 = performance.now();
       const easeOut = t => 1 - Math.pow(1 - t, 4);
@@ -276,26 +280,34 @@
         if (progress < 1) animationId = requestAnimationFrame(tick);
         else {
           spinning = false;
-          rotation = target % (Math.PI * 2);
+          rotation = desired;
           drawWheel();
-          highlightChip(winner);
+          wheelSpinBtn.disabled = false;
+          wheelStage.removeAttribute('aria-disabled');
           const value = prizes[winner];
-          const wonText = value > 0 ? `+${value} Б` : '0 Б';
-          const note = value > 0 ? `Поздравляем! В демо-режиме вам выпал приз ${value} бонусов.` : 'Сегодня удача была рядом — попробуйте снова в демо-режиме.';
-          setResult(wonText, note, value > 0);
-          wheelResetBtn.classList.add('is-visible');
           notify(value > 0 ? `Вы выиграли ${value} бонусов` : 'На этот раз без бонусов');
         }
       };
       animationId = requestAnimationFrame(tick);
     };
     wheelSpinBtn.addEventListener('click', spin);
-    wheelResetBtn?.addEventListener('click', resetDemo);
+    wheelStage.addEventListener('click', spin);
+    wheelStage.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        spin();
+      }
+    });
     window.addEventListener('resize', resizeCanvas);
     document.addEventListener('screenchange', e => {
-      if (e.detail?.screen === 'wheel') setTimeout(resizeCanvas, 0);
+      if (e.detail?.screen === 'wheel') setTimeout(() => { resizeCanvas(); startCountdown(); }, 0);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      updateCountdown();
     });
     resizeCanvas();
+    startCountdown();
   }
 
   render(current);
