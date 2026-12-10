@@ -9,7 +9,7 @@
       timer = setTimeout(() => toast.classList.remove('show'), 2200);
   };
 
-  const {offers, messages, info} = window.MagnitContent;
+  const {offers, messages, info, wheelGame} = window.MagnitContent;
   const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clock = '<svg class="date-clock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   const dateMarkup = (date, extraClass='') => `<time class="date-with-clock${extraClass?' '+extraClass:''}">${clock}<span>${esc(date)}</span></time>`;
@@ -124,6 +124,178 @@
     document.addEventListener('screenchange',()=>{clearTimeout(autoTimer);clearTimeout(settleTimer);drag=null;if(currentScreen==='home')normalizeAfterLoop();else busy=false;});
     viewport.addEventListener('touchend', () => finishTouch(false), {passive:true}); viewport.addEventListener('touchcancel', () => finishTouch(true), {passive:true}); viewport.addEventListener('dragstart', e => e.preventDefault()); document.addEventListener('visibilitychange', restartAuto); window.addEventListener('resize', normalizeAfterLoop); reduced.addEventListener('change', normalizeAfterLoop); track.addEventListener('transitionend', e => { if (e.target===track && e.propertyName==='transform' && busy) { clearTimeout(settleTimer); normalizeAfterLoop(); } });
     normalizeAfterLoop();
+  }
+
+  const wheelCanvas = document.getElementById('fortuneWheelCanvas');
+  const wheelSpinBtn = document.getElementById('wheelSpinBtn');
+  const wheelResetBtn = document.getElementById('wheelResetBtn');
+  const wheelResult = document.getElementById('wheelResult');
+  const wheelLegend = document.getElementById('wheelLegend');
+  if (wheelCanvas && wheelSpinBtn && wheelResult && wheelGame?.prizes?.length) {
+    const ctx = wheelCanvas.getContext('2d');
+    const prizes = wheelGame.prizes.slice();
+    const weights = (wheelGame.weights || []).slice();
+    const sectorCount = prizes.length;
+    const angle = (Math.PI * 2) / sectorCount;
+    let rotation = 0;
+    let spinning = false;
+    let activeIndex = -1;
+    let animationId = 0;
+    const palette = ['#f0443c','#f56b3f','#f8a23f','#f3d75d','#59b894','#2f8fa6','#335ea8','#7b54c9'];
+    document.getElementById('wheelSectorCount').textContent = String(sectorCount);
+    document.getElementById('wheelMinPrize').textContent = `${Math.min(...prizes)} Б`;
+    document.getElementById('wheelMaxPrize').textContent = `${Math.max(...prizes)} Б`;
+    wheelLegend.innerHTML = prizes.map((value, index) => `<span class="wheel-chip" data-wheel-chip="${index}">${value} Б</span>`).join('');
+    const chips = [...wheelLegend.querySelectorAll('[data-wheel-chip]')];
+    const DPR = Math.max(1, window.devicePixelRatio || 1);
+    const resizeCanvas = () => {
+      const cssSize = wheelCanvas.getBoundingClientRect().width || 320;
+      wheelCanvas.width = Math.round(cssSize * DPR);
+      wheelCanvas.height = Math.round(cssSize * DPR);
+      drawWheel();
+    };
+    const setResult = (text, note='', winner=false) => {
+      wheelResult.classList.toggle('is-winning', winner);
+      wheelResult.classList.toggle('is-empty', !winner);
+      const valueNode = wheelResult.querySelector('.wheel-result-value');
+      const noteNode = wheelResult.querySelector('.wheel-result-note');
+      valueNode.textContent = text;
+      noteNode.textContent = note || 'Результат демонстрационный. В боевой версии приз определяет сервер.';
+    };
+    const polar = (cx, cy, r, ang) => [cx + Math.cos(ang) * r, cy + Math.sin(ang) * r];
+    const drawWheel = () => {
+      const w = wheelCanvas.width;
+      const h = wheelCanvas.height;
+      if (!w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+      const size = Math.min(w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = size * 0.45;
+      const innerR = r * 0.27;
+      const rim = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.06);
+      rim.addColorStop(0, '#fff6e9');
+      rim.addColorStop(.52, '#ffedc3');
+      rim.addColorStop(.82, '#dba84a');
+      rim.addColorStop(1, '#ad7d2c');
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rotation);
+      ctx.beginPath(); ctx.arc(0, 0, r * 1.04, 0, Math.PI * 2); ctx.fillStyle = rim; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.99, 0, Math.PI * 2); ctx.fillStyle = '#fff8ef'; ctx.fill();
+      prizes.forEach((value, index) => {
+        const start = -Math.PI / 2 - angle / 2 + index * angle;
+        const end = start + angle;
+        const grad = ctx.createLinearGradient(...polar(0,0,r,start), ...polar(0,0,r,end));
+        grad.addColorStop(0, palette[index % palette.length]);
+        grad.addColorStop(1, '#ffffff22');
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r * 0.93, start, end);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.lineWidth = Math.max(2, size * 0.006);
+        ctx.strokeStyle = 'rgba(255,255,255,.55)';
+        ctx.stroke();
+
+        const mid = start + angle / 2;
+        const [tx, ty] = polar(0, 0, r * 0.63, mid);
+        ctx.save();
+        ctx.translate(tx, ty);
+        ctx.rotate(mid + Math.PI / 2);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fff';
+        ctx.font = `700 ${Math.round(size * 0.066)}px Manrope, sans-serif`;
+        ctx.fillText(`${value}`, 0, -size * 0.018);
+        ctx.font = `700 ${Math.round(size * 0.034)}px Manrope, sans-serif`;
+        ctx.globalAlpha = .95;
+        ctx.fillText('Б', 0, size * 0.042);
+        ctx.restore();
+      });
+      for (let i = 0; i < 16; i++) {
+        const a = (Math.PI * 2 * i) / 16;
+        const [lx, ly] = polar(0, 0, r * 1.005, a);
+        ctx.beginPath();
+        ctx.arc(lx, ly, size * 0.014, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 ? '#fff7d5' : '#ffe8a6';
+        ctx.globalAlpha = .95;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(0, 0, innerR * 1.18, 0, Math.PI * 2); ctx.fillStyle = '#f5f7f8'; ctx.fill();
+      const core = ctx.createLinearGradient(0, -innerR, 0, innerR);
+      core.addColorStop(0, '#ed2b25'); core.addColorStop(1, '#b81916');
+      ctx.beginPath(); ctx.arc(0, 0, innerR, 0, Math.PI * 2); ctx.fillStyle = core; ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.round(size * 0.12)}px Manrope, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText('Б', 0, size * 0.005);
+      ctx.restore();
+      const gloss = ctx.createRadialGradient(cx - r * .36, cy - r * .42, 0, cx - r * .36, cy - r * .42, r * .92);
+      gloss.addColorStop(0, 'rgba(255,255,255,.55)'); gloss.addColorStop(.22, 'rgba(255,255,255,.13)'); gloss.addColorStop(.56, 'rgba(255,255,255,0)');
+      ctx.beginPath(); ctx.arc(cx, cy, r * .95, 0, Math.PI * 2); ctx.fillStyle = gloss; ctx.fill();
+    };
+    const weightedIndex = () => {
+      const total = prizes.reduce((sum, _, i) => sum + (weights[i] || 1), 0);
+      let pick = Math.random() * total;
+      for (let i = 0; i < prizes.length; i++) {
+        pick -= (weights[i] || 1);
+        if (pick <= 0) return i;
+      }
+      return prizes.length - 1;
+    };
+    const highlightChip = index => chips.forEach((chip, i) => chip.classList.toggle('is-active', i === index));
+    const resetDemo = () => {
+      if (animationId) cancelAnimationFrame(animationId);
+      rotation = rotation % (Math.PI * 2);
+      activeIndex = -1;
+      spinning = false;
+      wheelSpinBtn.disabled = false;
+      wheelResetBtn.classList.remove('is-visible');
+      highlightChip(-1);
+      setResult('Нажмите «Крутить колесо»');
+      drawWheel();
+    };
+    const spin = () => {
+      if (spinning) return;
+      spinning = true;
+      wheelSpinBtn.disabled = true;
+      wheelResetBtn.classList.remove('is-visible');
+      const winner = weightedIndex();
+      activeIndex = winner;
+      const extraSpins = 6 + Math.floor(Math.random() * 2);
+      const target = rotation + Math.PI * 2 * extraSpins - winner * angle;
+      const start = rotation;
+      const duration = 5600;
+      const t0 = performance.now();
+      const easeOut = t => 1 - Math.pow(1 - t, 4);
+      const tick = now => {
+        const progress = Math.min(1, (now - t0) / duration);
+        rotation = start + (target - start) * easeOut(progress);
+        drawWheel();
+        if (progress < 1) animationId = requestAnimationFrame(tick);
+        else {
+          spinning = false;
+          rotation = target % (Math.PI * 2);
+          drawWheel();
+          highlightChip(winner);
+          const value = prizes[winner];
+          const wonText = value > 0 ? `+${value} Б` : '0 Б';
+          const note = value > 0 ? `Поздравляем! В демо-режиме вам выпал приз ${value} бонусов.` : 'Сегодня удача была рядом — попробуйте снова в демо-режиме.';
+          setResult(wonText, note, value > 0);
+          wheelResetBtn.classList.add('is-visible');
+          notify(value > 0 ? `Вы выиграли ${value} бонусов` : 'На этот раз без бонусов');
+        }
+      };
+      animationId = requestAnimationFrame(tick);
+    };
+    wheelSpinBtn.addEventListener('click', spin);
+    wheelResetBtn?.addEventListener('click', resetDemo);
+    window.addEventListener('resize', resizeCanvas);
+    document.addEventListener('screenchange', e => {
+      if (e.detail?.screen === 'wheel') setTimeout(resizeCanvas, 0);
+    });
+    resizeCanvas();
   }
 
   render(current);

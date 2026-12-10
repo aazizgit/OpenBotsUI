@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#dce4e2">
   <title>Магнит Плюс — Mini App</title>
-  <script src="js/backgrounds.js?v=14"></script>
-  <link rel="stylesheet" href="css/styles.css?v=14">
+  <script src="js/backgrounds.js?v=15"></script>
+  <link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 <body>
 <div class="app">
@@ -120,7 +120,7 @@
         <div class="section-heading"><h2>Игры с призами</h2><button class="link-btn" data-message="Все игры" type="button">Все <span>›</span></button></div>
         <div class="horizontal-list">
           <div class="game-card party-game"><img alt="" class="game-art" decoding="async" loading="lazy" src="assets/images/game-party.png"><span class="game-tag">НОВАЯ ИГРА</span><div class="game-copy"><h3>Тусовка со вкусом<br>и вау-призами</h3><button class="play-btn" data-message="Играть" type="button">Играть</button></div></div>
-          <div class="game-card wheel-game"><img alt="" class="game-art" decoding="async" loading="lazy" src="assets/images/game-wheel.png"><div class="game-copy"><h3>Крутите колесо<br>и забирайте бонусы</h3><button class="play-btn" data-message="Играть" type="button">Играть</button></div></div>
+          <div class="game-card wheel-game" role="link" tabindex="0" data-open-screen="wheel"><img alt="" class="game-art" decoding="async" loading="lazy" src="assets/images/game-wheel.png"><div class="game-copy"><h3>Крутите колесо<br>и забирайте бонусы</h3><button class="play-btn" data-open-screen="wheel" type="button">Играть</button></div></div>
         </div>
       </section>
     </section>
@@ -190,6 +190,40 @@
       <article class="section glass detail-card" id="messageDetail"></article>
     </section>
 
+
+    <section class="screen" id="screen-wheel" data-screen="wheel" hidden>
+      <header class="section-header-row screen-header"><button class="icon-btn glass back-btn" type="button" data-back aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>Колесо фортуны</h1><button class="icon-btn glass" type="button" aria-label="Правила" data-message="Демо-режим: результат определяется с учетом вероятностей секторов."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.1 9a3 3 0 1 1 5.2 2c-.7.7-1.3 1.2-1.3 2.5"></path><circle cx="12" cy="17.1" r="1"></circle></svg></button></header>
+      <section class="section glass wheel-screen">
+        <div class="wheel-copy">
+          <span class="wheel-kicker">Мини-игра</span>
+          <h2>Крути и выигрывай бонусы</h2>
+          <p>8 секторов с бонусами. Чем выше приз, тем ниже вероятность выигрыша.</p>
+        </div>
+        <div class="wheel-board">
+          <div class="wheel-stage">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="fortuneWheelCanvas" class="fortune-wheel-canvas" width="640" height="640" aria-label="Колесо фортуны"></canvas>
+            <div class="wheel-center-badge" aria-hidden="true"><span>Б</span></div>
+          </div>
+          <div class="wheel-side">
+            <div class="wheel-stats">
+              <div class="wheel-stat"><span>Секторов</span><strong id="wheelSectorCount">8</strong></div>
+              <div class="wheel-stat"><span>Минимальный приз</span><strong id="wheelMinPrize">0 Б</strong></div>
+              <div class="wheel-stat"><span>Максимальный приз</span><strong id="wheelMaxPrize">0 Б</strong></div>
+            </div>
+            <button class="wheel-spin-btn" type="button" id="wheelSpinBtn">Крутить колесо</button>
+            <button class="wheel-reset-btn" type="button" id="wheelResetBtn">Ещё раз (демо)</button>
+            <div class="wheel-result glass" id="wheelResult" aria-live="polite">
+              <div class="wheel-result-label">Ваш выигрыш</div>
+              <div class="wheel-result-value">Нажмите «Крутить колесо»</div>
+              <p class="wheel-result-note">Результат демонстрационный. В боевой версии приз определяет сервер.</p>
+            </div>
+            <div class="wheel-legend" id="wheelLegend" aria-label="Список секторов"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <section class="screen" id="screen-info" data-screen="info" hidden>
       <header class="section-header-row screen-header"><button class="icon-btn glass back-btn" type="button" data-back aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><h1>Информация</h1></header>
       <article class="section glass detail-card" id="infoDetail"></article>
@@ -229,11 +263,11 @@
   <ul id="giftConfirmList"></ul>
   <div class="gift-confirm-actions"><button type="button" id="giftCancel">Отмена</button><button type="button" id="giftAccept">Подтвердить</button></div>
 </dialog>
-<script src="js/content.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
-<script src="js/loyalty-features.js?v=14"></script>
-<script src="js/card-effects.js?v=14"></script>
-<script src="js/telegram-shell.js?v=14"></script>
-<script src="js/background-effects.js?v=14"></script>
+<script src="js/content.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
+<script src="js/loyalty-features.js?v=15"></script>
+<script src="js/card-effects.js?v=15"></script>
+<script src="js/telegram-shell.js?v=15"></script>
+<script src="js/background-effects.js?v=15"></script>
 </body>
 </html>
